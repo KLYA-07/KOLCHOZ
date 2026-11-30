@@ -8,15 +8,15 @@ namespace Shared
 {
     public class ExchangeEventArgs : EventArgs
     {
-        public int payerFarmerID;
-        public int sellerFarmerID;
-        public float fieldArea;
+        public string payerFarmerID;
+        public string sellerFarmerID;
+        public string fieldArea;
 
-        public ExchangeEventArgs(int payerFarmerID, int sellerFarmerID, float fieldArea)
+        public ExchangeEventArgs(string payerFarmerID, string sellerFarmerID, string fieldArea)
         {
-            this.payerFarmerID = payerFarmerID;
-            this.sellerFarmerID = sellerFarmerID;
-            this.fieldArea = fieldArea;
+            this.payerFarmerID = payerFarmerID ?? string.Empty;
+            this.sellerFarmerID = sellerFarmerID ?? string.Empty;
+            this.fieldArea = fieldArea ?? string.Empty;
         }
     }
 }

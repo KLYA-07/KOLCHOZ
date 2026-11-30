@@ -1,9 +1,10 @@
 using Model;
 using BusinessLogic;
+using Shared;
 
 namespace WinFormsPresentation
 {
-    public partial class FarmForm : Form
+    public partial class FarmForm : Form, IView
     {
         private IModel logic;
 
@@ -14,7 +15,7 @@ namespace WinFormsPresentation
         /// Конструктор, который инициализирует основную форму: обновляет список фермеров
         /// </summary>
         /// <param name="logic"></param>
-        public FarmForm(IModel logic)
+        public FarmForm()
         {
             InitializeComponent();
 

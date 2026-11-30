@@ -9,8 +9,7 @@ namespace BusinessLogic
         public override void Load()
         {
             Bind<IRepository<Farmer>>().To<DapperRepository<Farmer>>().InSingletonScope();
-            Bind<IModel>().To<Logic>().InSingletonScope();
-            Bind<IFarmerFormatter>().To<FarmerFormatter>().InSingletonScope();
+            Bind<IModel<Farmer>>().To<Logic>().InSingletonScope();
             Bind<IBusinessService>().To<BusinessService>().InSingletonScope();
         }
     }

@@ -15,7 +15,7 @@ namespace BusinessLogic
         /// <param name="payerFarmerIndex">Индекс фермера-покупателя в списке</param>
         /// <param name="sellerFarmerIndex">Индекс фермера-продавца в списке</param>
         /// <param name="fieldArea">Площадь покупаемой земли</param>
-        /// <returns></returns>
+        /// <returns>1:успешный обмен, 0:недостаточно средств, -1:недостаточно земли</returns>
         public int DoFieldExchange(Farmer payer, Farmer seller, float fieldArea);
 
         /// <summary>

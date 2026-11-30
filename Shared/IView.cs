@@ -2,7 +2,7 @@
 {
     public interface IView
     {
-        event EventHandler<FarmerInfoEventArgs> AddFarmerEvent;
+        event EventHandler<EventArgs> AddFarmerEvent;
         event EventHandler<FarmerIDEventArgs> RemoveFarmerEvent;
         event EventHandler<FarmerInfoEventArgs> UpdateFarmerEvent;
         event EventHandler<FarmerIDEventArgs> ReadFarmerEvent;
@@ -10,5 +10,8 @@
         event EventHandler<FarmTypeEventArgs> FarmTypeEvent;
 
         public void ShowFarmers(IReadOnlyList<FarmerDTO> farmers);
+        public void ReadFarmer(FarmerDTO farmer);
+        public void ShowError(string message);
+        public void ShowFarmersGroup(IReadOnlyList<FarmerDTO> farmers);
     }
 }

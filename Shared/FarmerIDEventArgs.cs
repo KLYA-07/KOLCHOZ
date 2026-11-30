@@ -8,11 +8,11 @@ namespace Shared
 {
     public class FarmerIDEventArgs : EventArgs
     {
-        public int ID { get; }
+        public string ID { get; }
 
-        public FarmerIDEventArgs(int ID)
+        public FarmerIDEventArgs(string ID)
         {
-            this.ID = ID;
+            this.ID = ID ?? string.Empty;
         }
     }
 }

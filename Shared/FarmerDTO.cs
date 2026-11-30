@@ -16,7 +16,7 @@ namespace Shared
         public float fieldArea { get; }
         public string farmAddress { get; }
         public string farmType { get; }
-        public DateTime registrationDate { get; }
+        public DateOnly registrationDate { get; }
 
         /// <summary>
         /// Конструктор для удаления
@@ -38,8 +38,9 @@ namespace Shared
         /// <param name="farmAddress">Адрес</param>
         /// <param name="farmType">Тип хоз-ва</param>
         /// <param name="registrationDate">Дата регистрации</param>
-        public FarmerDTO(string farmerName, string farmerSurname, string phoneNumber, decimal finacialCapital, float fieldArea, string farmAddress, string farmType, DateTime registrationDate)
+        public FarmerDTO(int id, string farmerName, string farmerSurname, string phoneNumber, decimal finacialCapital, float fieldArea, string farmAddress, string farmType, DateOnly registrationDate)
         {
+            this.ID = id;
             this.farmerName = farmerName;
             this.farmerSurname = farmerSurname;
             this.phoneNumber = phoneNumber;

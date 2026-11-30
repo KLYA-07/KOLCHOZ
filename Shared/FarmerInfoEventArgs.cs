@@ -8,25 +8,27 @@ namespace Shared
 {
     public class FarmerInfoEventArgs : EventArgs
     {
+        public int ID { get; }
         public string farmerName { get; }
         public string farmerSurname { get; }
         public string phoneNumber { get; }
-        public decimal finacialCapital { get; }
-        public float fieldArea { get; }
+        public string finacialCapital { get; }
+        public string fieldArea { get; }
         public string farmAddress { get; }
         public string farmType { get; }
-        public DateTime registrationDate { get; }
+        public string registrationDate { get; }
 
-        public FarmerInfoEventArgs(string farmerName, string farmerSurname, string phoneNumber, decimal finacialCapital, float fieldArea, string farmAddress, string farmType, DateTime registrationDate)
+        public FarmerInfoEventArgs(int ID, string farmerName, string farmerSurname, string phoneNumber, string finacialCapital, string fieldArea, string farmAddress, string farmType, string registrationDate)
         {
-            this.farmerName = farmerName;
-            this.farmerSurname = farmerSurname;
-            this.phoneNumber = phoneNumber;
-            this.finacialCapital = finacialCapital;
-            this.fieldArea = fieldArea;
-            this.farmAddress = farmAddress;
-            this.farmType = farmType;
-            this.registrationDate = registrationDate;
+            this.ID = ID;
+            this.farmerName = farmerName ?? string.Empty;
+            this.farmerSurname = farmerSurname ?? string.Empty;
+            this.phoneNumber = phoneNumber ?? string.Empty;
+            this.finacialCapital = finacialCapital ?? string.Empty;
+            this.fieldArea = fieldArea ?? string.Empty;
+            this.farmAddress = farmAddress ?? string.Empty;
+            this.farmType = farmType ?? string.Empty;
+            this.registrationDate = registrationDate ?? string.Empty;
         }
     }
 }

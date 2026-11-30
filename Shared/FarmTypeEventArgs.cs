@@ -6,13 +6,13 @@ using System.Threading.Tasks;
 
 namespace Shared
 {
-    public class FarmTypeEventArgs
+    public class FarmTypeEventArgs : EventArgs
     {
         public string farmType;
 
         public FarmTypeEventArgs(string farmType)
         {
-            this.farmType = farmType;
+            this.farmType = farmType ?? string.Empty;
         }
     }
 }

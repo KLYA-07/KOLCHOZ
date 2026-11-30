@@ -15,9 +15,13 @@ namespace BusinessLogic
             this.service = service;
         }
 
-        public void AddFarmer(Farmer farmer)
+        public void AddFarmer(string farmerName, string farmerSurname, string phoneNumber, decimal finacialCapital, float fieldArea, string farmAddress, string farmType, DateOnly registrationDate)
         {
+            Farmer farmer = new Farmer(0, farmerName, farmerSurname, phoneNumber, finacialCapital, fieldArea, farmAddress, farmType, registrationDate);
+
             repository.Create(farmer);
+
+            OnDataChanged();
         }
 
         public void RemoveFarmer(int farmerID)
@@ -27,6 +31,8 @@ namespace BusinessLogic
             if(farmer != null)
             {
                 repository.Delete(farmer);
+
+                OnDataChanged();
             }
         }
 
@@ -35,12 +41,15 @@ namespace BusinessLogic
             return repository.ReadByID(farmerID);
         }
 
-        public void ChangeFarmer(Farmer farmer)
+        public void ChangeFarmer(int ID, string farmerName, string farmerSurname, string phoneNumber, decimal finacialCapital, float fieldArea, string farmAddress, string farmType, DateOnly registrationDate)
         {
+            Farmer farmer = new Farmer(ID, farmerName, farmerSurname, phoneNumber, finacialCapital, fieldArea, farmAddress, farmType, registrationDate);
             repository.Update(farmer);
+
+            OnDataChanged();
         }
 
-        public List<Farmer> AllFarmers()
+        public List<Farmer> GetAllFarmers()
         {
             return repository.ReadAll().ToList();
         }
@@ -56,6 +65,8 @@ namespace BusinessLogic
             {
                 repository.Update(payer);
                 repository.Update(seller);
+
+                OnDataChanged();
             }
 
             return result;
@@ -66,6 +77,11 @@ namespace BusinessLogic
             List<Farmer> farmers = repository.ReadAll().ToList();
 
             return service.GetFarmTypeGroup(farmers, farmType);
+        }
+
+        private void OnDataChanged()
+        {
+            DataChanged?.Invoke(this, EventArgs.Empty);
         }
     }
 }

@@ -10,18 +10,24 @@
         public float fieldArea { get; set; }
         public string farmAddress { get; set; }
         public string farmType { get; set; }
-        public DateTime registrationDate { get; set; }
+        public DateOnly registrationDate { get; set; }
 
         public Farmer()
         {
-            farmerName = "Иван";
-            farmerSurname = "Иванов";
-            phoneNumber = "+1234567890";
-            finacialCapital = 10000;
-            fieldArea = 20;
-            farmAddress = "Улица Пушкина, дом Колотушкина";
-            farmType = "Смешанный";
-            registrationDate = DateTime.Now;
+
+        }
+
+        public Farmer(int ID, string farmerName, string farmerSurname, string phoneNumber, decimal finacialCapital, float fieldArea, string farmAddress, string farmType, DateOnly registrationDate)
+        {
+            this.ID = ID;
+            this.farmerName = farmerName;
+            this.farmerSurname = farmerSurname;
+            this.phoneNumber = phoneNumber;
+            this.finacialCapital = finacialCapital;
+            this.fieldArea = fieldArea;
+            this.farmAddress = farmAddress;
+            this.farmType = farmType;
+            this.registrationDate = registrationDate;
         }
     }
 }

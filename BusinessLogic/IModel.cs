@@ -14,7 +14,7 @@ namespace BusinessLogic
         /// Метод, добавляющий фермера в список фермеров
         /// </summary>
         /// <param name="farmer"></param>
-        public void AddFarmer(Farmer farmer);
+        public void AddFarmer(string farmerName, string farmerSurname, string phoneNumber, decimal finacialCapital, float fieldArea, string farmAddress, string farmType, DateOnly registrationDate);
 
         /// <summary>
         /// Метод, удаляющий фермера из списка по заданному индексу
@@ -33,7 +33,7 @@ namespace BusinessLogic
         /// Метод, меняющий фермера в списке путем замены
         /// </summary>
         /// <param name="farmer">Экземпляр фермера, на которого нужно заменить</param>
-        public void ChangeFarmer(Farmer farmer);
+        public void ChangeFarmer(int ID, string farmerName, string farmerSurname, string phoneNumber, decimal finacialCapital, float fieldArea, string farmAddress, string farmType, DateOnly registrationDate);
 
         /// <summary>
         /// Метод, осуществляющий продажу земли между фермерами
@@ -41,7 +41,7 @@ namespace BusinessLogic
         /// <param name="payerFarmerID">ID фермера-покупателя</param>
         /// <param name="sellerFarmerID">ID фермера-продавца</param>
         /// <param name="fieldArea">Площадь покупаемой земли</param>
-        /// <returns></returns>
+        /// <returns>1:успешный обмен, 0:недостаточно средств, -1:недостаточно земли</returns>
         /// 
         public int ExchangeField(int payerFarmerID, int sellerFarmerID, float fieldArea);
 
@@ -49,7 +49,7 @@ namespace BusinessLogic
         /// Метод, возвращающий список всех фермеров
         /// </summary>
         /// <returns>Список фермеров</returns>
-        public List<Farmer> AllFarmers();
+        public List<Farmer> GetAllFarmers();
 
         /// <summary>
         /// Метод, осуществляющий сортировку списка фермеров по финансовому капиталу
