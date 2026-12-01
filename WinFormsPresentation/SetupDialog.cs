@@ -8,18 +8,22 @@ namespace WinFormsPresentation
 {
     public partial class SetupDialog : Form
     {
-        private EventHandler<FarmerInfoEventArgs> updateFarmerEvent;
+        private Action<FarmerInfoEventArgs> onUpdate;
         private int farmerID;
         /// <summary>
         /// Конструктор, который инициализирует форму настройки фермера: устанавливает изначальные значения всех полей формы
         /// </summary>
         /// <param name="farmer">Фермер, на основе которого инициализируется форма</param>
-        public SetupDialog(EventHandler<FarmerInfoEventArgs> updateFarmerEvent)
+        public SetupDialog(Action<FarmerInfoEventArgs> onUpdate)
         {
-            this.updateFarmerEvent = updateFarmerEvent;
+            this.onUpdate = onUpdate;
             InitializeComponent();
         }
 
+        /// <summary>
+        /// Метод, настраивающий и отображающий форму настройки фермера
+        /// </summary>
+        /// <param name="farmer">Экземпляр фермера для настройки</param>
         public void Show(FarmerDTO farmer)
         {
             farmerName.Text = farmer.farmerName;
@@ -32,6 +36,8 @@ namespace WinFormsPresentation
             registrationDate.Value = farmer.registrationDate.ToDateTime(TimeOnly.MinValue);
 
             farmerID = farmer.ID;
+
+            Show();
         }
 
         /// <summary>
@@ -41,7 +47,9 @@ namespace WinFormsPresentation
         /// <param name="e"></param>
         private void saveFarmer_Click(object sender, EventArgs e)
         {
-            updateFarmerEvent?.Invoke(this, new FarmerInfoEventArgs(farmerID, farmerName.Text, farmerSurname.Text, phoneNumber.Text, financialCapital.Text, fieldSize.Text, farmAddress.Text, farmType.Text, DateOnly.FromDateTime(registrationDate.Value).ToString()));
+            onUpdate?.Invoke(new FarmerInfoEventArgs(farmerID, farmerName.Text, farmerSurname.Text, phoneNumber.Text, financialCapital.Text, fieldSize.Text, farmAddress.Text, farmType.Text, DateOnly.FromDateTime(registrationDate.Value).ToString()));
+
+            Close();
         }
 
         /// <summary>

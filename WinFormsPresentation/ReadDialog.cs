@@ -14,6 +14,10 @@ namespace WinFormsPresentation
             InitializeComponent();
         }
 
+        /// <summary>
+        /// Метод, настраивающий и отображающий форму чтения фермера
+        /// </summary>
+        /// <param name="farmer">Экземпляр фермера для чтения</param>
         public void Show(FarmerDTO farmer)
         {
             farmerName.Text += farmer.farmerName;

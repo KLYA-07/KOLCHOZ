@@ -15,12 +15,8 @@ namespace WinFormsPresentation
         public event EventHandler<FarmerIDEventArgs> GetFarmerEvent;
         public event EventHandler<TradersIDsEventArgs> GetTradersEvent;
 
-        private ReadDialog readDialog;
-        private SetupDialog setupDialog;
-        private ExchangeDialog exchangeDialog;
-
         private List<int> farmersIDs;
-        private bool hasError;
+        private int fieldUnitCost;
 
         /// <summary>
         /// Конструктор, который инициализирует основную форму: обновляет список фермеров
@@ -32,8 +28,6 @@ namespace WinFormsPresentation
 
             farmType.SelectedIndex = 0;
             farmersIDs = new List<int>();
-
-            readDialog = new ReadDialog();
         }
 
         public void ShowFarmers(IReadOnlyList<FarmerDTO> farmers)
@@ -61,18 +55,18 @@ namespace WinFormsPresentation
 
         public void ReadFarmer(FarmerDTO farmer)
         {
+            ReadDialog readDialog = new ReadDialog();
             readDialog.Show(farmer);
         }
 
         public void SetupFarmer(FarmerDTO farmer)
         {
+            SetupDialog setupDialog = new SetupDialog((FarmerInfoEventArgs farmerArgs) => UpdateFarmerEvent?.Invoke(this, farmerArgs));
             setupDialog.Show(farmer);
         }
 
         public void ShowError(string message)
         {
-            hasError = true;
-
             DialogResult result = MessageBox.Show(message, "Ошибка ввода", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
 
@@ -89,7 +83,13 @@ namespace WinFormsPresentation
 
         public void MakeAnExchange(FarmerDTO payer, FarmerDTO seller)
         {
-            exchangeDialog.Show(payer, seller);
+            ExchangeDialog exchangeDialog = new ExchangeDialog((ExchangeEventArgs exchangeArgs) => ExchangeEvent?.Invoke(this, exchangeArgs));
+            exchangeDialog.Show(fieldUnitCost, payer, seller);
+        }
+
+        public void SetFieldUnitCost(int cost)
+        {
+            fieldUnitCost = cost;
         }
 
         /// <summary>
@@ -175,8 +175,8 @@ namespace WinFormsPresentation
                 return;
             }
 
-            int payerID = farmerList.SelectedIndices[0];
-            int sellerID = farmerList.SelectedIndices[1];
+            int payerID = farmersIDs[farmerList.SelectedIndices[0]];
+            int sellerID = farmersIDs[farmerList.SelectedIndices[1]];
 
             GetTradersEvent?.Invoke(this, new TradersIDsEventArgs(payerID.ToString(), sellerID.ToString()));
         }

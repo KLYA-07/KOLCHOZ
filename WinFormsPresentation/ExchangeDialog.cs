@@ -10,28 +10,41 @@ namespace WinFormsPresentation
         private FarmerDTO payer;
         private FarmerDTO seller;
 
-        public float exchangeArea;
-        public bool isOppositeOrder;
-        public int exchangeResult = 1;
+        private int cost;
+        private Action<ExchangeEventArgs> onExchange;
 
         /// <summary>
         /// Конструктор, который инициализирует форму осуществления купли-продажи между двумя фермерами: устанавливает изначальные значения всех полей формы
         /// </summary>
         /// <param name="payer">Фермер-покупатель</param>
         /// <param name="seller">Фермер-продавец</param>
-        public ExchangeDialog(Farmer payer, Farmer seller)
+        public ExchangeDialog(Action<ExchangeEventArgs> onExchange)
         {
+            this.onExchange = onExchange;
+
             InitializeComponent();
+
+            fieldArea.Text = "0";
         }
 
-        public void Show(FarmerDTO payer, FarmerDTO seller)
+        /// <summary>
+        /// Метод, настраивающий и отображающий форму обмена землей фермеров
+        /// </summary>
+        /// <param name="cost">Цена за гектар земли</param>
+        /// <param name="payer">Экземпляр фермера-покупателя</param>
+        /// <param name="seller">Экземпляр фермера-продавца</param>
+        public void Show(int cost, FarmerDTO payer, FarmerDTO seller)
         {
             this.payer = payer;
             this.seller = seller;
 
-            FlipExchangeField();
+            this.cost = cost;
 
-            fieldCost.Text = fieldCost.Text.Split(":").First() + ": " + BusinessService.fieldUnitCost.ToString();
+            Refresh();
+
+            fieldCost.Text = fieldCost.Text.Split(":").First() + ": " + cost.ToString();
+
+            Show();
         }
 
         /// <summary>
@@ -41,20 +54,18 @@ namespace WinFormsPresentation
         /// <param name="e"></param>
         private void switchButton_Click(object sender, EventArgs e)
         {
-            Farmer temp = payer;
+            FarmerDTO temp = payer;
 
             payer = seller;
             seller = temp;
 
-            FlipExchangeField();
-
-            isOppositeOrder = true;
+            Refresh();
         }
 
         /// <summary>
         /// Метод, который обновляет форму и корректирует значение количества выбранного продукта
         /// </summary>
-        private void FlipExchangeField()
+        private void Refresh()
         {
             payerName.Text = payerName.Text.Split(':').First() + ": " + payer.farmerName;
             sellerName.Text = sellerName.Text.Split(':').First() + ": " + seller.farmerName;
@@ -72,7 +83,14 @@ namespace WinFormsPresentation
         /// </summary>
         private void UpdateSum()
         {
-            exchangeSum.Text = exchangeSum.Text.Split(':').First() + ": " + (BusinessService.fieldUnitCost * exchangeArea).ToString();
+            if (int.TryParse(fieldArea.Text, out int exchangeArea))
+            {
+                exchangeSum.Text = exchangeSum.Text.Split(':').First() + ": " + (cost * exchangeArea).ToString();
+            }
+            else
+            {
+                exchangeSum.Text = exchangeSum.Text.Split(':').First() + ": " + "Ошибка ввода";
+            }
         }
 
         /// <summary>
@@ -82,10 +100,9 @@ namespace WinFormsPresentation
         /// <param name="e"></param>
         private void exchangeButton_Click(object sender, EventArgs e)
         {
-            if (exchangeArea > 0)
-            {
-                DialogResult = DialogResult.OK;
-            }
+            onExchange?.Invoke(new ExchangeEventArgs(payer.ID.ToString(), seller.ID.ToString(), fieldArea.Text));
+
+            Close();
         }
 
         /// <summary>
@@ -116,6 +133,11 @@ namespace WinFormsPresentation
             {
                 ActiveControl = null;
             }
+        }
+
+        private void fieldArea_TextChanged(object sender, EventArgs e)
+        {
+            UpdateSum();
         }
     }
 }
