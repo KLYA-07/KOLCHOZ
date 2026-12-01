@@ -9,6 +9,8 @@
         event EventHandler<ExchangeEventArgs> ExchangeEvent;
         event EventHandler<FarmTypeEventArgs> FarmTypeEvent;
 
+        public List<string> FarmTypes { get; set; }
+
         public void ShowFarmers(IReadOnlyList<FarmerDTO> farmers);
         public void ReadFarmer(FarmerDTO farmer);
         public void ShowError(string message);

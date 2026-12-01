@@ -24,6 +24,11 @@ namespace Presenter
             view.ExchangeEvent += OnExchangeEvent;
             view.FarmTypeEvent += OnFarmTypeEvent;
 
+            view.FarmTypes = new List<string>()
+            {
+                "Все", "Растениеводство", "Скотоводство", "Пчеловодство", "Смешанный"
+            };
+
             model.DataChanged += OnDataChanged;
         }
 
