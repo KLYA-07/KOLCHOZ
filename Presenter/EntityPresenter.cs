@@ -23,6 +23,8 @@ namespace Presenter
             view.ReadFarmerEvent += OnReadFarmerEvent;
             view.ExchangeEvent += OnExchangeEvent;
             view.FarmTypeEvent += OnFarmTypeEvent;
+            view.GetFarmerEvent += OnGetFarmerEvent;
+            view.GetTradersEvent += OnGetTradersEvent;
 
             view.SetFarmTypes(new List<string>()
             {
@@ -111,6 +113,25 @@ namespace Presenter
         private void ShowAllFarmers()
         {
             view.ShowFarmers(model.GetAllFarmers().Select(ToDTO).ToList());
+        }
+
+        private void OnGetFarmerEvent(object? sender, FarmerIDEventArgs e)
+        {
+            if (ValidateInt(e.ID, out int id))
+            {
+                view.SetupFarmer(ToDTO(model.ReadFarmer(id)));
+            }
+        }
+
+        private void OnGetTradersEvent(object? sender, TradersIDsEventArgs e)
+        {
+            if (ValidateInt(e.payerID, out int payerID))
+            {
+                if(ValidateInt(e.sellerID, out int sellerID))
+                {
+                    view.MakeAnExchange(ToDTO(model.ReadFarmer(payerID)), ToDTO(model.ReadFarmer(sellerID)));
+                }
+            }
         }
 
         /// <summary>
