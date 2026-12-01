@@ -6,10 +6,20 @@ namespace WinFormsPresentation
 {
     public partial class FarmForm : Form, IView
     {
-        private IModel logic;
+        public event EventHandler<EventArgs> AddFarmerEvent;
+        public event EventHandler<FarmerIDEventArgs> RemoveFarmerEvent;
+        public event EventHandler<FarmerInfoEventArgs> UpdateFarmerEvent;
+        public event EventHandler<FarmerIDEventArgs> ReadFarmerEvent;
+        public event EventHandler<ExchangeEventArgs> ExchangeEvent;
+        public event EventHandler<FarmTypeEventArgs> FarmTypeEvent;
 
-        private List<int> farmersCut;
-        private string farmersGroup;
+        private ReadDialog readDialog;
+        private SetupDialog SetupDialog;
+        private ExchangeDialog exchangeDialog;
+
+        private List<int> farmersIDs;
+        private bool hasError;
+        private ReadPurpose readPurpose;
 
         /// <summary>
         /// Конструктор, который инициализирует основную форму: обновляет список фермеров
@@ -19,33 +29,66 @@ namespace WinFormsPresentation
         {
             InitializeComponent();
 
-            this.logic = logic;
-
             farmType.SelectedIndex = 0;
+            farmersIDs = new List<int>();
 
-            RefreshFarmersList();
+            readDialog = new ReadDialog();
         }
 
-        /// <summary>
-        /// Метод, который обновляет ListBox фермеров
-        /// </summary>
-        public void RefreshFarmersList()
+        public void ShowFarmers(IReadOnlyList<FarmerDTO> farmers)
+        {
+            farmType.SelectedIndex = 0;
+
+            farmerList.Items.Clear();
+            farmersIDs.Clear();
+            foreach (FarmerDTO farmer in farmers)
+            {
+                farmerList.Items.Add($"{farmer.farmerName} {farmer.farmerSurname} ({farmer.finacialCapital})");
+                farmersIDs.Add(farmer.ID);
+            }
+        }
+
+        public void SetFarmTypes(IReadOnlyList<string> types)
+        {
+            farmType.Items.Clear();
+
+            foreach(string type in types)
+            {
+                farmType.Items.Add(type);
+            }
+        }
+
+        public void ReadFarmer(FarmerDTO farmer)
+        {
+            if (readPurpose == ReadPurpose.Setup)
+            {
+                SetupDialog.Show(farmer);
+            }
+            else if(readPurpose == ReadPurpose.Read)
+            {
+                readDialog.Show(farmer);
+            }
+            else if(readPurpose == ReadPurpose.Exchange)
+            {
+
+            }
+        }
+
+        public void ShowError(string message)
+        {
+            hasError = true;
+
+            DialogResult result = MessageBox.Show(message, "Ошибка ввода", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+
+        public void ShowFarmersGroup(IReadOnlyList<FarmerDTO> farmers)
         {
             farmerList.Items.Clear();
-
-            if(farmersCut == null)
+            farmersIDs.Clear();
+            foreach (FarmerDTO farmer in farmers)
             {
-                foreach (string farmer in logic.AllFarmers)
-                {
-                    farmerList.Items.Add(farmer);
-                }
-            }
-            else
-            {
-                foreach (int index in farmersCut)
-                {
-                    farmerList.Items.Add(logic.AllFarmers[index]);
-                }
+                farmerList.Items.Add($"{farmer.farmerName} {farmer.farmerSurname} ({farmer.finacialCapital})");
+                farmersIDs.Add(farmer.ID);
             }
         }
 
@@ -56,16 +99,7 @@ namespace WinFormsPresentation
         /// <param name="e"></param>
         private void addButton_Click(object sender, EventArgs e)
         {
-            Farmer farmer = new Farmer();
-            logic.AddFarmer(farmer);
-
-            SetupFarmer(logic.AllFarmers.Count - 1, true);
-
-            if(farmersCut != null)
-            {
-                farmersCut = logic.FarmTypeGroup(farmersGroup);
-            }
-            RefreshFarmersList();
+            AddFarmerEvent?.Invoke(this, EventArgs.Empty);
         }
 
         /// <summary>
@@ -77,62 +111,14 @@ namespace WinFormsPresentation
         {
             if (farmerList.SelectedItems.Count != 1)
             {
-                MessageBox.Show("Выберите одного фермера для настройки.", "Ошибка ввода", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Выберите одного фермера для настройки.", "Ошибка выбора", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            SetupFarmer(farmerList.SelectedIndex, false);
+            readToSetup = true;
+            int id = farmersIDs[farmerList.SelectedIndex];
 
-            if (farmersCut != null)
-            {
-                farmersCut = logic.FarmTypeGroup(farmersGroup);
-            }
-            RefreshFarmersList();
-        }
-
-        /// <summary>
-        /// Метод, который инициализирует и открывает форму настройки фермера и после её закрытия изменяет фермера в логике
-        /// </summary>
-        /// <param name="index">Индекс выбранного фермера (сущности)</param>
-        private void SetupFarmer(int index, bool isNew)
-        {
-            Farmer neededfarmer;
-
-            if (isNew)
-            {
-                neededfarmer = logic.ReadFarmer(index);
-            }
-            else
-            {
-                if(farmersCut != null)
-                {
-                    neededfarmer = logic.ReadFarmer(farmersCut[index]);
-                }
-                else
-                {
-                    neededfarmer = logic.ReadFarmer(index);
-                }
-            }
-
-            Farmer sendFarmer = new Farmer()
-            {
-                ID = neededfarmer.ID,
-                farmerName = neededfarmer.farmerName,
-                farmerSurname = neededfarmer.farmerSurname,
-                registrationDate = neededfarmer.registrationDate,
-                finacialCapital = neededfarmer.finacialCapital,
-                farmAddress = neededfarmer.farmAddress,
-                farmType = neededfarmer.farmType,
-                fieldArea = neededfarmer.fieldArea,
-                phoneNumber = neededfarmer.phoneNumber
-            };
-
-            SetupDialog setupDialog = new SetupDialog(sendFarmer);
-            setupDialog.ShowDialog(this);
-
-            logic.ChangeFarmer(sendFarmer);
-
-            RefreshFarmersList();
+            ReadFarmerEvent?.Invoke(this, new FarmerIDEventArgs(id.ToString()));
         }
 
         /// <summary>
@@ -142,30 +128,19 @@ namespace WinFormsPresentation
         /// <param name="e"></param>
         private void removeButton_Click(object sender, EventArgs e)
         {
-            if (farmerList.SelectedItems.Count > 0)
+            if (farmerList.SelectedItems.Count == 1)
             {
-                DialogResult result = MessageBox.Show("Вы уверены, что хотите удалить выбранных фермеров?", "Ошибка ввода", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                DialogResult result = MessageBox.Show("Вы уверены, что хотите удалить выбранного фермера?", "Подтверждение выбора", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
                 if (result == DialogResult.Yes)
                 {
-                    for (int i = farmerList.SelectedItems.Count - 1; i >= 0; i--)
-                    {
-                        if(farmersCut != null)
-                        {
-                            logic.RemoveFarmer(farmersCut[farmerList.Items.IndexOf(farmerList.SelectedItems[i])]);
-                        }
-                        else
-                        {
-                            logic.RemoveFarmer(farmerList.Items.IndexOf(farmerList.SelectedItems[i]));
-                        }
-                    }
+                    int id = farmersIDs[farmerList.SelectedIndex];
+                    RemoveFarmerEvent?.Invoke(this, new FarmerIDEventArgs(id.ToString()));
                 }
-
-                if (farmersCut != null)
-                {
-                    farmersCut = logic.FarmTypeGroup(farmersGroup);
-                }
-                RefreshFarmersList();
+            }
+            else
+            {
+                MessageBox.Show("Выберите одного фермера для удаления.", "Ошибка выбора", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 
@@ -182,19 +157,10 @@ namespace WinFormsPresentation
                 return;
             }
 
-            Farmer farmer;
+            readToSetup = false;
+            int id = farmersIDs[farmerList.SelectedIndex];
 
-            if(farmersCut != null)
-            {
-                farmer = logic.ReadFarmer(farmersCut[farmerList.SelectedIndex]);
-            }
-            else
-            {
-                farmer = logic.ReadFarmer(farmerList.SelectedIndex);
-            }
-
-            ReadDialog readDialog = new ReadDialog(farmer);
-            readDialog.ShowDialog(this);
+            ReadFarmerEvent?.Invoke(this, new FarmerIDEventArgs(id.ToString()));
         }
 
         /// <summary>
@@ -264,5 +230,10 @@ namespace WinFormsPresentation
 
             RefreshFarmersList();
         }
+    }
+
+    public enum ReadPurpose
+    {
+        Read, Setup, Exchange
     }
 }

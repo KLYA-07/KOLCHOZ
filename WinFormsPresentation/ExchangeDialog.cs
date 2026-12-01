@@ -1,13 +1,14 @@
 ﻿using System.ComponentModel;
 using BusinessLogic;
 using Model;
+using Shared;
 
 namespace WinFormsPresentation
 {
     public partial class ExchangeDialog : Form
     {
-        private Farmer payer;
-        private Farmer seller;
+        private FarmerDTO payer;
+        private FarmerDTO seller;
 
         public float exchangeArea;
         public bool isOppositeOrder;
@@ -21,7 +22,10 @@ namespace WinFormsPresentation
         public ExchangeDialog(Farmer payer, Farmer seller)
         {
             InitializeComponent();
+        }
 
+        public void Show(FarmerDTO payer, FarmerDTO seller)
+        {
             this.payer = payer;
             this.seller = seller;
 

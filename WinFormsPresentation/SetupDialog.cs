@@ -2,36 +2,23 @@
 using System.Data;
 using System.DirectoryServices;
 using Model;
+using Shared;
 
 namespace WinFormsPresentation
 {
     public partial class SetupDialog : Form
     {
-        private Farmer editingfarmer;
-        private Farmer sentFarmer;
-
         /// <summary>
         /// Конструктор, который инициализирует форму настройки фермера: устанавливает изначальные значения всех полей формы
         /// </summary>
         /// <param name="farmer">Фермер, на основе которого инициализируется форма</param>
-        public SetupDialog(Farmer farmer)
+        public SetupDialog()
         {
-            sentFarmer = farmer;
-
-            editingfarmer = new Farmer()
-            {
-                farmerName = farmer.farmerName,
-                farmerSurname = farmer.farmerSurname,
-                phoneNumber = farmer.phoneNumber,
-                finacialCapital = farmer.finacialCapital,
-                fieldArea = farmer.fieldArea,
-                farmAddress = farmer.farmAddress,
-                farmType = farmer.farmType,
-                registrationDate = farmer.registrationDate,
-            };
-
             InitializeComponent();
+        }
 
+        public void Show(FarmerDTO farmer)
+        {
             farmerName.Text = farmer.farmerName;
             farmerSurname.Text = farmer.farmerSurname;
             phoneNumber.Text = farmer.phoneNumber;
@@ -39,7 +26,7 @@ namespace WinFormsPresentation
             fieldSize.Text = farmer.fieldArea.ToString();
             farmAddress.Text = farmer.farmAddress;
             farmType.SelectedIndex = farmType.FindStringExact(farmer.farmType);
-            registrationDate.Value = farmer.registrationDate;
+            registrationDate.Value = farmer.registrationDate.ToDateTime(TimeOnly.MinValue);
         }
 
         /// <summary>
