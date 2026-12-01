@@ -6,13 +6,20 @@ using System.Text.Json;
 
 namespace Presenter
 {
-
+    /// <summary>
+    /// Класс презентера, который непосредственно управляет связью модели и представления
+    /// </summary>
     internal class EntityPresenter
     {
         private IModel<Farmer> model;
         private IView view;
         private const int fieldUnitCost = 15525;
 
+        /// <summary>
+        /// Инициализация презентера, связывающая модель и представление с помощью событий
+        /// </summary>
+        /// <param name="view">Некоторое представление</param>
+        /// <param name="model">Некоторая модель</param>
         public EntityPresenter(IView view, IModel<Farmer> model)
         {
             this.model = model;
@@ -33,14 +40,26 @@ namespace Presenter
             });
             view.SetFieldUnitCost(fieldUnitCost);
 
+            ShowAllFarmers();
+
             model.DataChanged += OnDataChanged;
         }
 
+        /// <summary>
+        /// Добавление нового фермера
+        /// </summary>
+        /// <param name="sender">Объект отправителя</param>
+        /// <param name="e">Аргументы</param>
         private void OnAddFarmerEvent(object? sender, EventArgs e)
         {
             model.AddFarmer("Иван", "Иванов", "+1234567890", 10000, 20, "Улица Пушкина, дом Колотушкина", "Смешанный", DateOnly.FromDateTime(DateTime.Now));
         }
 
+        /// <summary>
+        /// Удаление существующего фермера
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e">Аргумент, инициализирующий фермера, которого надо удалить</param>
         private void OnRemoveFarmerEvent(object? sender, FarmerIDEventArgs e)
         {
             int id = 0;
@@ -98,7 +117,14 @@ namespace Presenter
         {
             if(ValidateText(e.farmType, out string farmType))
             {
-                view.ShowFarmersGroup(model.FarmTypeGroup(farmType).Select(ToDTO).ToList());
+                if(farmType == "Все")
+                {
+                    ShowAllFarmers();
+                }
+                else
+                {
+                    view.ShowFarmersGroup(model.FarmTypeGroup(farmType).Select(ToDTO).ToList());
+                }
             }
         }
 
