@@ -24,10 +24,10 @@ namespace Presenter
             }
             else
             {
-                //FarmForm view = WinFormsStarter.CreateForm();
-                //var presenter = new EntityPresenter(view, model);
-                //WinFormsStarter.StartForm(view);
-                //GC.KeepAlive(presenter);
+                FarmForm view = WinFormsStarter.CreateForm();
+                var presenter = new EntityPresenter(view, model);
+                WinFormsStarter.StartForm(view);
+                GC.KeepAlive(presenter);
             }
         }
     }
