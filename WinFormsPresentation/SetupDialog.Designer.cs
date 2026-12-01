@@ -55,7 +55,6 @@
             farmerName.Size = new Size(240, 31);
             farmerName.TabIndex = 0;
             farmerName.KeyDown += LeaveEditingOnEnter;
-            farmerName.Validating += farmerName_Validating;
             // 
             // setupTitle
             // 
@@ -92,7 +91,6 @@
             financialCapital.Size = new Size(240, 31);
             financialCapital.TabIndex = 3;
             financialCapital.KeyDown += LeaveEditingOnEnter;
-            financialCapital.Validating += financialCapital_Validating;
             // 
             // label3
             // 
@@ -110,7 +108,6 @@
             fieldSize.Size = new Size(240, 31);
             fieldSize.TabIndex = 5;
             fieldSize.KeyDown += LeaveEditingOnEnter;
-            fieldSize.Validating += fieldSize_Validating;
             // 
             // saveFarmer
             // 
@@ -137,7 +134,6 @@
             farmAddress.Name = "farmAddress";
             farmAddress.Size = new Size(240, 31);
             farmAddress.TabIndex = 40;
-            farmAddress.Validating += farmerAddress_Validating;
             // 
             // label5
             // 
@@ -154,7 +150,6 @@
             farmerSurname.Name = "farmerSurname";
             farmerSurname.Size = new Size(240, 31);
             farmerSurname.TabIndex = 42;
-            farmerSurname.Validating += farmerSurname_Validating;
             // 
             // label6
             // 
@@ -171,7 +166,6 @@
             phoneNumber.Name = "phoneNumber";
             phoneNumber.Size = new Size(240, 31);
             phoneNumber.TabIndex = 44;
-            phoneNumber.Validating += phoneNumber_Validating;
             // 
             // label7
             // 
@@ -191,7 +185,6 @@
             farmType.Name = "farmType";
             farmType.Size = new Size(240, 33);
             farmType.TabIndex = 48;
-            farmType.Validating += farmType_Validating;
             // 
             // registrationDate
             // 
@@ -199,7 +192,6 @@
             registrationDate.Name = "registrationDate";
             registrationDate.Size = new Size(240, 31);
             registrationDate.TabIndex = 49;
-            registrationDate.Validating += registrationDate_Validating;
             // 
             // label8
             // 

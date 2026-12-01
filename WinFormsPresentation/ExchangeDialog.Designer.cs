@@ -92,7 +92,7 @@
             financialCapital.Location = new Point(12, 176);
             financialCapital.Margin = new Padding(2, 0, 2, 0);
             financialCapital.Name = "financialCapital";
-            financialCapital.Size = new Size(270, 47);
+            financialCapital.Size = new Size(271, 67);
             financialCapital.TabIndex = 4;
             financialCapital.Text = "Имеющийся капитал:";
             financialCapital.TextAlign = ContentAlignment.MiddleCenter;
@@ -122,10 +122,10 @@
             // label2
             // 
             label2.BorderStyle = BorderStyle.FixedSingle;
-            label2.Location = new Point(12, 222);
+            label2.Location = new Point(12, 243);
             label2.Margin = new Padding(2, 0, 2, 0);
             label2.Name = "label2";
-            label2.Size = new Size(271, 108);
+            label2.Size = new Size(271, 87);
             label2.TabIndex = 11;
             label2.Text = "Площадь земли для покупки:";
             label2.TextAlign = ContentAlignment.TopCenter;
@@ -136,7 +136,7 @@
             totalFieldArea.Location = new Point(632, 176);
             totalFieldArea.Margin = new Padding(2, 0, 2, 0);
             totalFieldArea.Name = "totalFieldArea";
-            totalFieldArea.Size = new Size(252, 91);
+            totalFieldArea.Size = new Size(252, 92);
             totalFieldArea.TabIndex = 12;
             totalFieldArea.Text = "Площадь имеющейся земли:";
             totalFieldArea.TextAlign = ContentAlignment.TopCenter;
@@ -148,7 +148,7 @@
             fieldArea.Name = "fieldArea";
             fieldArea.Size = new Size(168, 31);
             fieldArea.TabIndex = 13;
-            fieldArea.Validating += fieldArea_Validating;
+            fieldArea.TextChanged += fieldArea_TextChanged;
             // 
             // fieldCost
             // 
@@ -183,7 +183,6 @@
             Name = "ExchangeDialog";
             StartPosition = FormStartPosition.CenterParent;
             Text = "Рынок урожая";
-            Load += ExchangeDialog_Load;
             MouseClick += LeaveEditingOnMouseClick;
             ResumeLayout(false);
             PerformLayout();

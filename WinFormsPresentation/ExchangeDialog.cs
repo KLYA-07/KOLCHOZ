@@ -1,33 +1,50 @@
 ﻿using System.ComponentModel;
 using BusinessLogic;
 using Model;
+using Shared;
 
 namespace WinFormsPresentation
 {
     public partial class ExchangeDialog : Form
     {
-        private Farmer payer;
-        private Farmer seller;
+        private FarmerDTO payer;
+        private FarmerDTO seller;
 
-        public float exchangeArea;
-        public bool isOppositeOrder;
-        public int exchangeResult = 1;
+        private int cost;
+        private Action<ExchangeEventArgs> onExchange;
 
         /// <summary>
         /// Конструктор, который инициализирует форму осуществления купли-продажи между двумя фермерами: устанавливает изначальные значения всех полей формы
         /// </summary>
         /// <param name="payer">Фермер-покупатель</param>
         /// <param name="seller">Фермер-продавец</param>
-        public ExchangeDialog(Farmer payer, Farmer seller)
+        public ExchangeDialog(Action<ExchangeEventArgs> onExchange)
         {
+            this.onExchange = onExchange;
+
             InitializeComponent();
 
+            fieldArea.Text = "0";
+        }
+
+        /// <summary>
+        /// Метод, настраивающий и отображающий форму обмена землей фермеров
+        /// </summary>
+        /// <param name="cost">Цена за гектар земли</param>
+        /// <param name="payer">Экземпляр фермера-покупателя</param>
+        /// <param name="seller">Экземпляр фермера-продавца</param>
+        public void Show(int cost, FarmerDTO payer, FarmerDTO seller)
+        {
             this.payer = payer;
             this.seller = seller;
 
-            FlipExchangeField();
+            this.cost = cost;
 
-            fieldCost.Text = fieldCost.Text.Split(":").First() + ": " + BusinessService.fieldUnitCost.ToString();
+            Refresh();
+
+            fieldCost.Text = fieldCost.Text.Split(":").First() + ": " + cost.ToString();
+
+            Show();
         }
 
         /// <summary>
@@ -37,20 +54,18 @@ namespace WinFormsPresentation
         /// <param name="e"></param>
         private void switchButton_Click(object sender, EventArgs e)
         {
-            Farmer temp = payer;
+            FarmerDTO temp = payer;
 
             payer = seller;
             seller = temp;
 
-            FlipExchangeField();
-
-            isOppositeOrder = true;
+            Refresh();
         }
 
         /// <summary>
         /// Метод, который обновляет форму и корректирует значение количества выбранного продукта
         /// </summary>
-        private void FlipExchangeField()
+        private void Refresh()
         {
             payerName.Text = payerName.Text.Split(':').First() + ": " + payer.farmerName;
             sellerName.Text = sellerName.Text.Split(':').First() + ": " + seller.farmerName;
@@ -68,7 +83,14 @@ namespace WinFormsPresentation
         /// </summary>
         private void UpdateSum()
         {
-            exchangeSum.Text = exchangeSum.Text.Split(':').First() + ": " + (BusinessService.fieldUnitCost * exchangeArea).ToString();
+            if (int.TryParse(fieldArea.Text, out int exchangeArea))
+            {
+                exchangeSum.Text = exchangeSum.Text.Split(':').First() + ": " + (cost * exchangeArea).ToString();
+            }
+            else
+            {
+                exchangeSum.Text = exchangeSum.Text.Split(':').First() + ": " + "Ошибка ввода";
+            }
         }
 
         /// <summary>
@@ -78,32 +100,9 @@ namespace WinFormsPresentation
         /// <param name="e"></param>
         private void exchangeButton_Click(object sender, EventArgs e)
         {
-            if (exchangeArea > 0)
-            {
-                DialogResult = DialogResult.OK;
-            }
-        }
+            onExchange?.Invoke(new ExchangeEventArgs(payer.ID.ToString(), seller.ID.ToString(), fieldArea.Text));
 
-        /// <summary>
-        /// Метод события загрузки формы, который обновляет форму при повторной загрузке
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
-        private void ExchangeDialog_Load(object sender, EventArgs e)
-        {
-            if (exchangeResult <= 0)
-            {
-                if(exchangeResult == 0)
-                {
-                    MessageBox.Show("Недостаточно средств.", "Ошибка оплаты", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                }
-                else
-                {
-                    MessageBox.Show("Выбранная площадь превосходит площадь продажи.", "Ошибка оплаты", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                }
-            }
-
-            FlipExchangeField();
+            Close();
         }
 
         /// <summary>
@@ -136,33 +135,9 @@ namespace WinFormsPresentation
             }
         }
 
-        /// <summary>
-        /// Метод события подтверждения ввода значения размера поля
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
-        private void fieldArea_Validating(object sender, CancelEventArgs e)
+        private void fieldArea_TextChanged(object sender, EventArgs e)
         {
-            string text = fieldArea.Text.TrimStart().TrimEnd();
-
-            if(text != string.Empty)
-            {
-                if(!float.TryParse(text, out float value) || value <= 0)
-                {
-                    MessageBox.Show("Значение должно быть числом больше нуля.", "Ошибка ввода", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    e.Cancel = true;
-                }
-                else
-                {
-                    exchangeArea = value;
-                    UpdateSum();
-                }
-            }
-            else
-            {
-                MessageBox.Show("Поле пустое.", "Ошибка ввода", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                e.Cancel = true;
-            }
+            UpdateSum();
         }
     }
 }

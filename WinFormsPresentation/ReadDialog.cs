@@ -1,4 +1,5 @@
 ﻿using Model;
+using Shared;
 
 namespace WinFormsPresentation
 {
@@ -8,10 +9,17 @@ namespace WinFormsPresentation
         /// Конструктор, который инициализирует форму чтения фермера: представляет информацию о фермере в удобный пользователю вид
         /// </summary>
         /// <param name="farmer"></param>
-        public ReadDialog(Farmer farmer)
+        public ReadDialog()
         {
             InitializeComponent();
+        }
 
+        /// <summary>
+        /// Метод, настраивающий и отображающий форму чтения фермера
+        /// </summary>
+        /// <param name="farmer">Экземпляр фермера для чтения</param>
+        public void Show(FarmerDTO farmer)
+        {
             farmerName.Text += farmer.farmerName;
             farmerSurname.Text += farmer.farmerSurname;
             phoneNumber.Text += farmer.phoneNumber;
@@ -20,7 +28,8 @@ namespace WinFormsPresentation
             farmType.Text += farmer.farmType;
             farmAddress.Text += farmer.farmAddress;
             registrationDate.Text += farmer.registrationDate.ToString();
-            
+
+            Show();
         }
     }
 }
