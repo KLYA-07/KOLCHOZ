@@ -4,11 +4,9 @@ namespace BusinessLogic
 {
     public class BusinessService : IBusinessService
     {
-        public static float fieldUnitCost = 15525;
-
-        public int DoFieldExchange(Farmer payer, Farmer seller, float fieldArea)
+        public int DoFieldExchange(Farmer payer, Farmer seller, float fieldArea, int cost)
         {
-            decimal sum = (decimal)(fieldUnitCost * fieldArea);
+            decimal sum = (decimal)(cost * fieldArea);
 
             if (payer.finacialCapital >= sum && seller.fieldArea >= fieldArea)
             {

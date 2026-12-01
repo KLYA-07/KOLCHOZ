@@ -54,12 +54,12 @@ namespace BusinessLogic
             return repository.ReadAll().ToList();
         }
 
-        public int ExchangeField(int payerFarmerID, int sellerFarmerID, float fieldArea)
+        public int ExchangeField(int payerFarmerID, int sellerFarmerID, float fieldArea, int cost)
         {
             Farmer payer = repository.ReadByID(payerFarmerID);
             Farmer seller = repository.ReadByID(sellerFarmerID);
 
-            int result = service.DoFieldExchange(payer, seller, fieldArea);
+            int result = service.DoFieldExchange(payer, seller, fieldArea, cost);
 
             if(result == 1)
             {

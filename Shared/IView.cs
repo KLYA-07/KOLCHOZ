@@ -13,6 +13,7 @@
 
         public void ShowFarmers(IReadOnlyList<FarmerDTO> farmers);
         public void SetFarmTypes(IReadOnlyList<string> types);
+        public void SetFieldUnitCost(int cost);
         public void ReadFarmer(FarmerDTO farmer);
         public void ShowError(string message);
         public void ShowFarmersGroup(IReadOnlyList<FarmerDTO> farmers);
