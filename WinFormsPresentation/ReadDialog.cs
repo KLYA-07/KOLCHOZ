@@ -25,7 +25,7 @@ namespace WinFormsPresentation
             farmAddress.Text += farmer.farmAddress;
             registrationDate.Text += farmer.registrationDate.ToString();
 
-            base.Show();
+            Show();
         }
     }
 }

@@ -12,14 +12,15 @@ namespace WinFormsPresentation
         public event EventHandler<FarmerIDEventArgs> ReadFarmerEvent;
         public event EventHandler<ExchangeEventArgs> ExchangeEvent;
         public event EventHandler<FarmTypeEventArgs> FarmTypeEvent;
+        public event EventHandler<FarmerIDEventArgs> GetFarmerEvent;
+        public event EventHandler<TradersIDsEventArgs> GetTradersEvent;
 
         private ReadDialog readDialog;
-        private SetupDialog SetupDialog;
+        private SetupDialog setupDialog;
         private ExchangeDialog exchangeDialog;
 
         private List<int> farmersIDs;
         private bool hasError;
-        private ReadPurpose readPurpose;
 
         /// <summary>
         /// Конструктор, который инициализирует основную форму: обновляет список фермеров
@@ -60,18 +61,12 @@ namespace WinFormsPresentation
 
         public void ReadFarmer(FarmerDTO farmer)
         {
-            if (readPurpose == ReadPurpose.Setup)
-            {
-                SetupDialog.Show(farmer);
-            }
-            else if(readPurpose == ReadPurpose.Read)
-            {
-                readDialog.Show(farmer);
-            }
-            else if(readPurpose == ReadPurpose.Exchange)
-            {
+            readDialog.Show(farmer);
+        }
 
-            }
+        public void SetupFarmer(FarmerDTO farmer)
+        {
+            setupDialog.Show(farmer);
         }
 
         public void ShowError(string message)
@@ -90,6 +85,11 @@ namespace WinFormsPresentation
                 farmerList.Items.Add($"{farmer.farmerName} {farmer.farmerSurname} ({farmer.finacialCapital})");
                 farmersIDs.Add(farmer.ID);
             }
+        }
+
+        public void MakeAnExchange(FarmerDTO payer, FarmerDTO seller)
+        {
+            exchangeDialog.Show(payer, seller);
         }
 
         /// <summary>
@@ -115,10 +115,9 @@ namespace WinFormsPresentation
                 return;
             }
 
-            readToSetup = true;
             int id = farmersIDs[farmerList.SelectedIndex];
 
-            ReadFarmerEvent?.Invoke(this, new FarmerIDEventArgs(id.ToString()));
+            GetFarmerEvent?.Invoke(this, new FarmerIDEventArgs(id.ToString()));
         }
 
         /// <summary>
@@ -135,6 +134,7 @@ namespace WinFormsPresentation
                 if (result == DialogResult.Yes)
                 {
                     int id = farmersIDs[farmerList.SelectedIndex];
+
                     RemoveFarmerEvent?.Invoke(this, new FarmerIDEventArgs(id.ToString()));
                 }
             }
@@ -157,7 +157,6 @@ namespace WinFormsPresentation
                 return;
             }
 
-            readToSetup = false;
             int id = farmersIDs[farmerList.SelectedIndex];
 
             ReadFarmerEvent?.Invoke(this, new FarmerIDEventArgs(id.ToString()));
@@ -176,38 +175,10 @@ namespace WinFormsPresentation
                 return;
             }
 
-            int payerIndex = farmerList.SelectedIndices[0];
-            int sellerIndex = farmerList.SelectedIndices[1];
+            int payerID = farmerList.SelectedIndices[0];
+            int sellerID = farmerList.SelectedIndices[1];
 
-            if (farmersCut != null)
-            {
-                payerIndex = farmersCut[farmerList.SelectedIndices[0]];
-                sellerIndex = farmersCut[farmerList.SelectedIndices[1]];
-            }
-
-            Farmer payer = logic.ReadFarmer(payerIndex);
-            Farmer seller = logic.ReadFarmer(sellerIndex);
-
-            ExchangeDialog exchangeDialog = new ExchangeDialog(payer, seller);
-            exchangeDialog.ShowDialog(this);
-
-            do
-            {
-                if (exchangeDialog.DialogResult == DialogResult.OK)
-                {
-                    if (exchangeDialog.isOppositeOrder)
-                    {
-                        exchangeDialog.exchangeResult = logic.ExchangeField(sellerIndex, payerIndex, exchangeDialog.exchangeArea);
-                    }
-                    else
-                    {
-                        exchangeDialog.exchangeResult = logic.ExchangeField(payerIndex, sellerIndex, exchangeDialog.exchangeArea);
-                    }
-
-                    exchangeDialog.ShowDialog(this);
-                }
-            }
-            while (exchangeDialog.DialogResult == DialogResult.OK);
+            GetTradersEvent?.Invoke(this, new TradersIDsEventArgs(payerID.ToString(), sellerID.ToString()));
         }
 
         /// <summary>
@@ -217,23 +188,7 @@ namespace WinFormsPresentation
         /// <param name="e"></param>
         private void groupByType_Click(object sender, EventArgs e)
         {
-            if(farmType.SelectedIndex > 0)
-            {
-                farmersCut = logic.FarmTypeGroup(farmType.Text);
-                farmersGroup = farmType.Text;
-            }
-            else
-            {
-                farmersCut = null;
-                farmersGroup = null;
-            }
-
-            RefreshFarmersList();
+            FarmTypeEvent?.Invoke(this, new FarmTypeEventArgs(farmType.Text));
         }
-    }
-
-    public enum ReadPurpose
-    {
-        Read, Setup, Exchange
     }
 }

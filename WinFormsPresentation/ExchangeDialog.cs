@@ -89,28 +89,6 @@ namespace WinFormsPresentation
         }
 
         /// <summary>
-        /// Метод события загрузки формы, который обновляет форму при повторной загрузке
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
-        private void ExchangeDialog_Load(object sender, EventArgs e)
-        {
-            if (exchangeResult <= 0)
-            {
-                if(exchangeResult == 0)
-                {
-                    MessageBox.Show("Недостаточно средств.", "Ошибка оплаты", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                }
-                else
-                {
-                    MessageBox.Show("Выбранная площадь превосходит площадь продажи.", "Ошибка оплаты", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                }
-            }
-
-            FlipExchangeField();
-        }
-
-        /// <summary>
         /// Метод события нажатия на клавишу всех полей формы, который принудительно подтвержает ввод при нажатии на Enter
         /// </summary>
         /// <param name="sender"></param>
@@ -137,35 +115,6 @@ namespace WinFormsPresentation
             if (Validate())
             {
                 ActiveControl = null;
-            }
-        }
-
-        /// <summary>
-        /// Метод события подтверждения ввода значения размера поля
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
-        private void fieldArea_Validating(object sender, CancelEventArgs e)
-        {
-            string text = fieldArea.Text.TrimStart().TrimEnd();
-
-            if(text != string.Empty)
-            {
-                if(!float.TryParse(text, out float value) || value <= 0)
-                {
-                    MessageBox.Show("Значение должно быть числом больше нуля.", "Ошибка ввода", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    e.Cancel = true;
-                }
-                else
-                {
-                    exchangeArea = value;
-                    UpdateSum();
-                }
-            }
-            else
-            {
-                MessageBox.Show("Поле пустое.", "Ошибка ввода", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                e.Cancel = true;
             }
         }
     }

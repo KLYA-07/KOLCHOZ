@@ -148,7 +148,6 @@
             fieldArea.Name = "fieldArea";
             fieldArea.Size = new Size(168, 31);
             fieldArea.TabIndex = 13;
-            fieldArea.Validating += fieldArea_Validating;
             // 
             // fieldCost
             // 
@@ -183,7 +182,6 @@
             Name = "ExchangeDialog";
             StartPosition = FormStartPosition.CenterParent;
             Text = "Рынок урожая";
-            Load += ExchangeDialog_Load;
             MouseClick += LeaveEditingOnMouseClick;
             ResumeLayout(false);
             PerformLayout();
