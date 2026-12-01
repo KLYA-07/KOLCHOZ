@@ -16,7 +16,7 @@ namespace BusinessLogic
         /// <param name="sellerFarmerIndex">Индекс фермера-продавца в списке</param>
         /// <param name="fieldArea">Площадь покупаемой земли</param>
         /// <returns>1:успешный обмен, 0:недостаточно средств, -1:недостаточно земли</returns>
-        public int DoFieldExchange(Farmer payer, Farmer seller, float fieldArea);
+        public int DoFieldExchange(Farmer payer, Farmer seller, float fieldArea, int cost);
 
         /// <summary>
         /// Метод, осуществляющий сортировку списка фермеров по финансовому капиталу

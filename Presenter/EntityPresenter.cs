@@ -11,6 +11,7 @@ namespace Presenter
     {
         private IModel<Farmer> model;
         private IView view;
+        private const int fieldUnitCost = 15525;
 
         public EntityPresenter(IView view, IModel<Farmer> model)
         {
@@ -30,6 +31,7 @@ namespace Presenter
             {
                 "Все", "Растениеводство", "Скотоводство", "Пчеловодство", "Смешанный"
             });
+            view.SetFieldUnitCost(fieldUnitCost);
 
             model.DataChanged += OnDataChanged;
         }
@@ -79,7 +81,7 @@ namespace Presenter
                 ValidateInt(e.sellerFarmerID, out int sellerFarmerID) &&
                 ValidateFloat(e.fieldArea, out float fieldArea))
             {
-                int result = model.ExchangeField(payerFarmerID, sellerFarmerID, fieldArea);
+                int result = model.ExchangeField(payerFarmerID, sellerFarmerID, fieldArea, fieldUnitCost);
 
                 if(result == 0)
                 {

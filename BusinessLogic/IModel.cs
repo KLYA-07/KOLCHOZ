@@ -1,4 +1,5 @@
-﻿using Model;
+﻿using Microsoft.EntityFrameworkCore.Metadata.Conventions;
+using Model;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -43,7 +44,7 @@ namespace BusinessLogic
         /// <param name="fieldArea">Площадь покупаемой земли</param>
         /// <returns>1:успешный обмен, 0:недостаточно средств, -1:недостаточно земли</returns>
         /// 
-        public int ExchangeField(int payerFarmerID, int sellerFarmerID, float fieldArea);
+        public int ExchangeField(int payerFarmerID, int sellerFarmerID, float fieldArea, int cost);
 
         /// <summary>
         /// Метод, возвращающий список всех фермеров
