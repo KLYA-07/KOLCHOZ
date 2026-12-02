@@ -6,6 +6,18 @@ namespace ConsolePresentation
 {
     public class ConsoleView : IView
     {
+        public static bool error = false;
+        public static List<int> farmersIDs = [];
+        public static List<string> Types = [];
+        public static int Cost = 0;
+        public event EventHandler<EventArgs> AddFarmerEvent;
+        public event EventHandler<FarmerIDEventArgs> RemoveFarmerEvent;
+        public event EventHandler<FarmerInfoEventArgs> UpdateFarmerEvent;
+        public event EventHandler<FarmerIDEventArgs> ReadFarmerEvent;
+        public event EventHandler<ExchangeEventArgs> ExchangeEvent;
+        public event EventHandler<FarmTypeEventArgs> FarmTypeEvent;
+        public event EventHandler<FarmerIDEventArgs> GetFarmerEvent;
+        public event EventHandler<TradersIDsEventArgs> GetTradersEvent;
         /// <summary>
         /// Главный цикл программы: выводит меню и обрабатывает выбор пользователя
         /// </summary>
@@ -36,38 +48,40 @@ namespace ConsolePresentation
                     // Удаление фермера
                     case 2:
                         Console.WriteLine("Кого вы уберете?");
-                        int i = ProverkaMinMax(1, farmersCut.Count);
+                        int i = ProverkaMinMax(1, farmersIDs.Count);
                         Console.Clear();
                         Console.WriteLine("Успешно удален!");
-                        RemoveFarmerEvent?.Invoke(this, new FarmerIDEventArgs(farmersCut[i - 1].ToString()));
+                        RemoveFarmerEvent?.Invoke(this, new FarmerIDEventArgs(farmersIDs[i - 1].ToString()));
 
                         break;
 
                     // Просмотр фермера
                     case 3:
                         Console.WriteLine("Кого вы уберете?");
-                        int u = ProverkaMinMax(1, farmersCut.Count);
+                        int u = ProverkaMinMax(1, farmersIDs.Count);
                         Console.Clear();
-                        ReadFarmerEvent?.Invoke(this, new FarmerIDEventArgs(farmersCut[u - 1].ToString()));
+                        ReadFarmerEvent?.Invoke(this, new FarmerIDEventArgs(farmersIDs[u - 1].ToString()));
                         Console.ReadKey();
 
                         AddFarmerEvent?.Invoke(this, EventArgs.Empty);
                         Console.Clear();
-                        RemoveFarmerEvent?.Invoke(this, new FarmerIDEventArgs(farmersCut[^1].ToString()));
+                        RemoveFarmerEvent?.Invoke(this, new FarmerIDEventArgs(farmersIDs[^1].ToString()));
                         break;
 
                     // Изменение данных фермера
                     case 4:
                         Console.WriteLine("Кого вы поменяете?");
-                        int y = ProverkaMinMax(1, farmersCut.Count);
+                        int y = ProverkaMinMax(1, farmersIDs.Count);
                         Console.Clear();
-                        GetFarmerEvent?.Invoke(this, new FarmerIDEventArgs(farmersCut[y - 1].ToString()));
-
+                        GetFarmerEvent?.Invoke(this, new FarmerIDEventArgs(farmersIDs[y - 1].ToString()));
+                        AddFarmerEvent?.Invoke(this, EventArgs.Empty);
+                        Console.Clear();
+                        RemoveFarmerEvent?.Invoke(this, new FarmerIDEventArgs(farmersIDs[^1].ToString()));
                         break;
 
                     // Купля-продажа земли между фермерами
                     case 5:
-                        if (farmersCut.Count < 2)
+                        if (farmersIDs.Count < 2)
                         {
                             Console.WriteLine("Недостаточно фермеров");
                             return;
@@ -76,22 +90,22 @@ namespace ConsolePresentation
                         int sellerFarmerIndex = 0;
 
                         Console.WriteLine("Введите номер покупателя");
-                        payerFarmerIndex = ProverkaMinMax(1, farmersCut.Count);
+                        payerFarmerIndex = ProverkaMinMax(1, farmersIDs.Count);
                         Console.WriteLine("Введите номер продавца");
-                        sellerFarmerIndex = ProverkaMinMax(1, farmersCut.Count);
+                        sellerFarmerIndex = ProverkaMinMax(1, farmersIDs.Count);
 
                         if (payerFarmerIndex == sellerFarmerIndex)
                         {
                             while (payerFarmerIndex == sellerFarmerIndex)
                             {
                                 Console.WriteLine("Вы выбрали одного и того же фермера. Попробуйте снова.");
-                                sellerFarmerIndex = ProverkaMinMax(1, farmersCut.Count);
+                                sellerFarmerIndex = ProverkaMinMax(1, farmersIDs.Count);
                             }
                         }
-                        GetTradersEvent?.Invoke(this, new TradersIDsEventArgs(farmersCut[payerFarmerIndex - 1].ToString(), farmersCut[sellerFarmerIndex - 1].ToString()));
+                        GetTradersEvent?.Invoke(this, new TradersIDsEventArgs(farmersIDs[payerFarmerIndex - 1].ToString(), farmersIDs[sellerFarmerIndex - 1].ToString()));
                         AddFarmerEvent?.Invoke(this, EventArgs.Empty);
                         Console.Clear();
-                        RemoveFarmerEvent?.Invoke(this, new FarmerIDEventArgs(farmersCut[^1].ToString()));
+                        RemoveFarmerEvent?.Invoke(this, new FarmerIDEventArgs(farmersIDs[^1].ToString()));
                         break;
 
                     // Группировка фермеров по типу хозяйства
@@ -121,7 +135,7 @@ namespace ConsolePresentation
                                 farmersGroup = "Смешанный";
                                 break;
                         }
-                        if (farmersCut.Count == 0 && farmersGroup != "")
+                        if (farmersIDs.Count == 0 && farmersGroup != "")
                         {
                             b = "Простите, но фермеров с таким типом фермерства не найдено.";
                         }
@@ -140,18 +154,7 @@ namespace ConsolePresentation
 
         }
 
-        public static bool error = false;
-        public static List<int> farmersCut = [];
-        public static List<string> Types = [];
-        public static int Cost = 0;
-        public event EventHandler<EventArgs> AddFarmerEvent;
-        public event EventHandler<FarmerIDEventArgs> RemoveFarmerEvent;
-        public event EventHandler<FarmerInfoEventArgs> UpdateFarmerEvent;
-        public event EventHandler<FarmerIDEventArgs> ReadFarmerEvent;
-        public event EventHandler<ExchangeEventArgs> ExchangeEvent;
-        public event EventHandler<FarmTypeEventArgs> FarmTypeEvent;
-        public event EventHandler<FarmerIDEventArgs> GetFarmerEvent;
-        public event EventHandler<TradersIDsEventArgs> GetTradersEvent;
+
 
         /// <summary>
         /// Отображает список фермеров и главное меню, заполняет farmersCut
@@ -159,12 +162,12 @@ namespace ConsolePresentation
         /// <param name="farmers">Список DTO фермеров для отображения</param>
         public void ShowFarmers(IReadOnlyList<FarmerDTO> farmers)
         {
-            farmersCut = [];
+            farmersIDs = [];
             Console.WriteLine("Список фермеров:");
             foreach (FarmerDTO f in farmers)
             {
-                farmersCut.Add(f.ID);
-                Console.WriteLine($"{f.farmerName} {f.farmerSurname}, {f.finacialCapital} Руб, {f.farmType}");
+                farmersIDs.Add(f.ID);
+                Console.WriteLine($"{farmersIDs.Count}. {f.farmerName} {f.farmerSurname}, {f.finacialCapital} Руб, {f.farmType}");
 
 
 
@@ -212,12 +215,12 @@ namespace ConsolePresentation
         /// <param name="farmers">Отфильтрованный список DTO фермеров</param>
         public void ShowFarmersGroup(IReadOnlyList<FarmerDTO> farmers)
         {
-            farmersCut = [];
+            farmersIDs = [];
             Console.WriteLine("Список фермеров:");
             foreach (FarmerDTO f in farmers)
             {
-                farmersCut.Add(f.ID);
-                Console.WriteLine($"{f.farmerName} {f.farmerSurname}, {f.finacialCapital} Руб, {f.farmType}");
+                farmersIDs.Add(f.ID);
+                Console.WriteLine($"{farmersIDs.Count}. {f.farmerName} {f.farmerSurname}, {f.finacialCapital} Руб, {f.farmType}");
 
 
 
@@ -233,7 +236,7 @@ namespace ConsolePresentation
         /// <param name="farmer1">DTO фермера, данные которого нужно изменить</param>
         public void SetupFarmer(FarmerDTO farmer1)
         {
-            FarmerDTO farmer = Change(farmer1);
+            (int ID, string farmerName, string farmerSurname, string phoneNumber, string finacialCapital, string fieldArea, string farmAddress, string farmType, string registrationDate) farmer = Change(farmer1);
             UpdateFarmerEvent?.Invoke(this, new FarmerInfoEventArgs(farmer.ID, farmer.farmerName, farmer.farmerSurname, farmer.phoneNumber, farmer.finacialCapital.ToString(), farmer.fieldArea.ToString(), farmer.farmAddress, farmer.farmType, farmer.registrationDate.ToString()));
         }
 
@@ -306,78 +309,9 @@ namespace ConsolePresentation
 
 
 
-        /// <summary>
-        /// Проверяет корректность ввода номера телефона.
-        /// Допускается ведущий '+', после которого должны идти только цифры.
-        /// </summary>
-        /// <returns>Корректный номер телефона или пустая строка при отмене</returns>
-        public static string Phoneverka()
-        {
-            string phone = "";
-            while (true)
-            {
-                phone = Console.ReadLine();
-                if (string.IsNullOrWhiteSpace(phone))
-                {
-                    break;
-                }
-                if (phone[0] != '+' && !char.IsDigit(phone[0]))
-                {
-                    Console.WriteLine("Попробуйте снова. Номер должен представлять из себя число или число с '+' в начале.");
-                    continue;
-                }
-                bool allDigits = true;
-                for (int i = 1; i < phone.Length; i++)
-                {
-                    if (!char.IsDigit(phone[i]))
-                    {
-                        allDigits = false;
-                        break;
-                    }
-                }
-                if (phone[0] == '+' && phone.Length < 2)
-                {
-                    Console.WriteLine("После + должны стоять цифры");
-                    continue;
-                }
-                if (!allDigits)
-                {
-                    Console.WriteLine("Попробуйте снова. После '+' должны быть только цифры.");
-                    continue;
-                }
-                break;
-            }
-            return phone;
-        }
+        
 
-        /// <summary>
-        /// Запрашивает дату регистрации с проверкой корректности (день, месяц, год)
-        /// </summary>
-        /// <returns>Введённая дата или DateOnly.MinValue при отмене</returns>
-        public static DateOnly DateProverka()
-        {
-            while (true)
-            {
-                Console.WriteLine("Введите день регистрации. 0 будет считаться как отмена действия");
-                int day = ProverkaMinMax(0, 31);
-                Console.WriteLine("Введите месяц регистрации");
-                int month = ProverkaMinMax(1, 12);
-                Console.WriteLine("Введите год регистрации");
-                int year = ProverkaMinMax(1900, 2026);
-                if (day == 0)
-                {
-                    return new DateOnly(1, 1, 1);
-                }
-                try
-                {
-                    return new DateOnly(year, month, day);
-                }
-                catch (ArgumentOutOfRangeException)
-                {
-                    Console.WriteLine("Такой даты не существует. Попробуйте снова.\n");
-                }
-            }
-        }
+       
 
         /// <summary>
         /// Открывает подменю редактирования полей фермера.
@@ -385,21 +319,19 @@ namespace ConsolePresentation
         /// </summary>
         /// <param name="FDTO">Исходный DTO фермера</param>
         /// <returns>DTO фермера с внесёнными изменениями либо исходный DTO при отмене</returns>
-        public static FarmerDTO Change(FarmerDTO FDTO)
+        public static (int ID, string farmerName, string farmerSurname, string phoneNumber, string finacialCapital, string fieldArea, string farmAddress, string farmType, string registrationDate) Change(FarmerDTO FDTO)
         {
-            if (farmersCut.Count == 0) { Console.WriteLine("Список пуст"); return FDTO; }
-            Console.WriteLine("Кого поменяете?");
-
+           
             bool rut = true;
             int ID = FDTO.ID;
             string farmerName = FDTO.farmerName;
             string farmerSurname = FDTO.farmerSurname;
             string phoneNumber = FDTO.phoneNumber;
-            decimal finacialCapital = FDTO.finacialCapital;
-            float fieldArea = FDTO.fieldArea;
+            string finacialCapital = FDTO.finacialCapital.ToString();
+            string fieldArea = FDTO.fieldArea.ToString();
             string farmAddress = FDTO.farmAddress;
             string farmType = FDTO.farmType;
-            DateOnly registrationDate = FDTO.registrationDate;
+            string registrationDate = FDTO.registrationDate.ToString();
             // Подменю редактирования полей фермера
             while (rut)
             {
@@ -410,43 +342,43 @@ namespace ConsolePresentation
                 {
                     case 0:
                         rut = false;
-                        return new FarmerDTO(ID, farmerName, farmerSurname, phoneNumber, finacialCapital, fieldArea, farmAddress, farmType, registrationDate);
+                        return (ID, farmerName, farmerSurname, phoneNumber, finacialCapital, fieldArea, farmAddress, farmType, registrationDate);
                     case 1:
-                        Console.WriteLine($"Введите имя. Старое - {farmerName}. Пустота будет считаться как отмена действия");
+                        Console.WriteLine($"Введите имя. Старое - {farmerName}. -1 будет считаться как отмена действия");
                         string fN = Console.ReadLine();
-                        if (fN.Trim() != null)
+                        if (fN.Trim() != "-1")
                         {
                             farmerName = fN;
                         }
                         break;
                     case 2:
-                        Console.WriteLine($"Введите Фамилию. Старая - {farmerSurname}. Пустота будет считаться как отмена действия");
+                        Console.WriteLine($"Введите Фамилию. Старая - {farmerSurname}. -1 будет считаться как отмена действия");
                         string fS = Console.ReadLine();
-                        if (fS.Trim() != null)
+                        if (fS.Trim() != "-1")
                         {
                             farmerSurname = fS;
                         }
                         break;
                     case 3:
-                        Console.WriteLine($"Введите номер телефона. Старый - {phoneNumber} . Пустота будет считаться как отмена действия");
-                        string pN = Phoneverka();
-                        if (pN.Trim() != null)
+                        Console.WriteLine($"Введите номер телефона. Старый - {phoneNumber} . -1 будет считаться как отмена действия");
+                        string pN = Console.ReadLine();
+                        if (pN.Trim() != "-1")
                         {
                             phoneNumber = pN;
                         }
                         break;
                     case 4:
                         Console.WriteLine($"Введите размер капитала. Старый - {finacialCapital} . -1 будет считаться как отмена действия");
-                        int fC = ProverkaMin(-1);
-                        if (fC != -1)
+                        string fC = Console.ReadLine();
+                        if (fC != "-1")
                         {
                             finacialCapital = fC;
                         }
                         break;
                     case 5:
                         Console.WriteLine($"Введите размер поля. Старый - {fieldArea} . -1 будет считаться как отмена действия");
-                        int fA = ProverkaMin(-1);
-                        if (fA != -1)
+                        string fA = Console.ReadLine();
+                        if (fA != "-1")
                         {
                             fieldArea = fA;
                         }
@@ -454,7 +386,7 @@ namespace ConsolePresentation
                     case 6:
                         Console.WriteLine($"Введите адрес. Старый - {farmAddress}. Пустота будет считаться как отмена действия");
                         string fAss = Console.ReadLine();
-                        if (fAss.Trim() != null)
+                        if (fAss.Trim() != "-1")
                         {
                             farmAddress = fAss;
                         }
@@ -480,9 +412,9 @@ namespace ConsolePresentation
                         }
                         break;
                     case 8:
-                        Console.WriteLine($"Старая дата - {registrationDate}. Пустота будет считаться как отмена действия");
-                        DateOnly rD = DateProverka();
-                        if (rD != new DateOnly(1, 1, 1))
+                        Console.WriteLine($"Старая дата - {registrationDate}. Вводить в формате 2026-12-02. -1 будет считаться как отмена действия");
+                        string rD = Console.ReadLine();
+                        if (rD != "-1")
                         {
                             registrationDate = rD;
                         }
@@ -494,7 +426,7 @@ namespace ConsolePresentation
                 }
             }
             Console.Clear();
-            return FDTO;
+            return (ID, farmerName, farmerSurname, phoneNumber, finacialCapital, fieldArea, farmAddress, farmType, registrationDate);
         }
 
 
