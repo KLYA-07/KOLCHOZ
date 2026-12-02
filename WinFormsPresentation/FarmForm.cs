@@ -40,7 +40,7 @@ namespace WinFormsPresentation
             farmersIDs.Clear();
             foreach (FarmerDTO farmer in farmers)
             {
-                farmerList.Items.Add($"{farmer.farmerName} {farmer.farmerSurname} ({farmer.finacialCapital})");
+                farmerList.Items.Add($"{farmer.farmerName} {farmer.farmerSurname} ({farmer.finacialCapital}) - {farmer.farmType}");
                 farmersIDs.Add(farmer.ID);
             }
         }
@@ -78,7 +78,7 @@ namespace WinFormsPresentation
             farmersIDs.Clear();
             foreach (FarmerDTO farmer in farmers)
             {
-                farmerList.Items.Add($"{farmer.farmerName} {farmer.farmerSurname} ({farmer.finacialCapital})");
+                farmerList.Items.Add($"{farmer.farmerName} {farmer.farmerSurname} ({farmer.finacialCapital}) - {farmer.farmType}");
                 farmersIDs.Add(farmer.ID);
             }
         }
