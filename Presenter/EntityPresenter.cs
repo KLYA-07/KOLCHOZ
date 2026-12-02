@@ -18,8 +18,8 @@ namespace Presenter
         /// <summary>
         /// Инициализация презентера, связывающая модель и представление с помощью событий
         /// </summary>
-        /// <param name="view">Некоторое представление</param>
-        /// <param name="model">Некоторая модель</param>
+        /// <param name="view">Представление, через которое презентер общается с пользователем</param>
+        /// <param name="model">Модель, через которую презентер работает с данными фермеров</param>
         public EntityPresenter(IView view, IModel<Farmer> model)
         {
             this.model = model;
@@ -58,17 +58,22 @@ namespace Presenter
         /// <summary>
         /// Удаление существующего фермера
         /// </summary>
-        /// <param name="sender"></param>
+        /// <param name="sender">Объект отправителя</param>
         /// <param name="e">Аргумент, инициализирующий фермера, которого надо удалить</param>
         private void OnRemoveFarmerEvent(object? sender, FarmerIDEventArgs e)
         {
             int id = 0;
-            if(ValidateInt(e.ID, out id))
+            if (ValidateInt(e.ID, out id))
             {
                 model.RemoveFarmer(id);
             }
         }
 
+        /// <summary>
+        /// Обновление данных фермера после проверки всех полей
+        /// </summary>
+        /// <param name="sender">Объект отправителя</param>
+        /// <param name="e">Аргумент с новыми данными фермера</param>
         private void OnUpdateFarmerEvent(object? sender, FarmerInfoEventArgs e)
         {
             int id = e.ID;
@@ -86,38 +91,53 @@ namespace Presenter
             }
         }
 
+        /// <summary>
+        /// Чтение фермера по ID и передача его во View
+        /// </summary>
+        /// <param name="sender">Объект отправителя</param>
+        /// <param name="e">Аргумент с ID фермера</param>
         private void OnReadFarmerEvent(object? sender, FarmerIDEventArgs e)
         {
-            if(ValidateInt(e.ID, out int id))
+            if (ValidateInt(e.ID, out int id))
             {
                 view.ReadFarmer(ToDTO(model.ReadFarmer(id)));
             }
         }
 
+        /// <summary>
+        /// Обмен землёй между фермерами с показом ошибки при неудаче
+        /// </summary>
+        /// <param name="sender">Объект отправителя</param>
+        /// <param name="e">Аргумент с ID покупателя, продавца и площадью земли</param>
         private void OnExchangeEvent(object? sender, ExchangeEventArgs e)
         {
-            if(ValidateInt(e.payerFarmerID, out int payerFarmerID) &&
+            if (ValidateInt(e.payerFarmerID, out int payerFarmerID) &&
                 ValidateInt(e.sellerFarmerID, out int sellerFarmerID) &&
                 ValidateFloat(e.fieldArea, out float fieldArea))
             {
                 int result = model.ExchangeField(payerFarmerID, sellerFarmerID, fieldArea, fieldUnitCost);
 
-                if(result == 0)
+                if (result == 0)
                 {
                     view.ShowError("Недостаточно средств.");
                 }
-                if(result == -1)
+                if (result == -1)
                 {
                     view.ShowError("Недостаточно земли.");
                 }
             }
         }
 
+        /// <summary>
+        /// Показ фермеров выбранного типа хозяйства или всех фермеров
+        /// </summary>
+        /// <param name="sender">Объект отправителя</param>
+        /// <param name="e">Аргумент с выбранным типом хозяйства</param>
         private void OnFarmTypeEvent(object? sender, FarmTypeEventArgs e)
         {
-            if(ValidateText(e.farmType, out string farmType))
+            if (ValidateText(e.farmType, out string farmType))
             {
-                if(farmType == "Все")
+                if (farmType == "Все")
                 {
                     ShowAllFarmers();
                 }
@@ -128,21 +148,39 @@ namespace Presenter
             }
         }
 
+        /// <summary>
+        /// Обновление списка фермеров при изменении данных в модели
+        /// </summary>
+        /// <param name="sender">Объект отправителя</param>
+        /// <param name="e">Аргументы</param>
         private void OnDataChanged(object? sender, EventArgs e)
         {
             ShowAllFarmers();
         }
 
+        /// <summary>
+        /// Преобразование фермера в DTO для передачи во View
+        /// </summary>
+        /// <param name="farmer">Фермер из модели</param>
+        /// <returns>DTO с данными фермера</returns>
         private FarmerDTO ToDTO(Farmer farmer)
         {
             return new FarmerDTO(farmer.ID, farmer.farmerName, farmer.farmerSurname, farmer.phoneNumber, farmer.finacialCapital, farmer.fieldArea, farmer.farmAddress, farmer.farmType, farmer.registrationDate);
         }
 
+        /// <summary>
+        /// Показ всех фермеров во View
+        /// </summary>
         private void ShowAllFarmers()
         {
             view.ShowFarmers(model.GetAllFarmers().Select(ToDTO).ToList());
         }
 
+        /// <summary>
+        /// Получение фермера по ID и передача его в форму View
+        /// </summary>
+        /// <param name="sender">Объект отправителя</param>
+        /// <param name="e">Аргумент с ID фермера</param>
         private void OnGetFarmerEvent(object? sender, FarmerIDEventArgs e)
         {
             if (ValidateInt(e.ID, out int id))
@@ -151,11 +189,16 @@ namespace Presenter
             }
         }
 
+        /// <summary>
+        /// Получение двух фермеров по ID и передача их во View для обмена
+        /// </summary>
+        /// <param name="sender">Объект отправителя</param>
+        /// <param name="e">Аргумент с ID покупателя и продавца</param>
         private void OnGetTradersEvent(object? sender, TradersIDsEventArgs e)
         {
             if (ValidateInt(e.payerID, out int payerID))
             {
-                if(ValidateInt(e.sellerID, out int sellerID))
+                if (ValidateInt(e.sellerID, out int sellerID))
                 {
                     view.MakeAnExchange(ToDTO(model.ReadFarmer(payerID)), ToDTO(model.ReadFarmer(sellerID)));
                 }
@@ -165,8 +208,9 @@ namespace Presenter
         /// <summary>
         /// Метод, проверяющий текст на правильность ввода
         /// </summary>
-        /// <param name="text"></param>
-        /// <returns></returns>
+        /// <param name="text">Текст для проверки</param>
+        /// <param name="value">Обрезанный текст, если проверка прошла</param>
+        /// <returns>true, если текст не пустой, иначе false</returns>
         private bool ValidateText(string text, out string value)
         {
             if (string.IsNullOrEmpty(text.Trim()))
@@ -185,8 +229,9 @@ namespace Presenter
         /// <summary>
         /// Метод, проверяющий текст на возможность перевода в число
         /// </summary>
-        /// <param name="text"></param>
-        /// <returns></returns>
+        /// <param name="text">Текст для проверки</param>
+        /// <param name="value">Полученное целое число</param>
+        /// <returns>true, если число корректное, иначе false</returns>
         private bool ValidateInt(string text, out int value)
         {
             string stringValue = string.Empty;
@@ -213,6 +258,12 @@ namespace Presenter
             }
         }
 
+        /// <summary>
+        /// Метод, проверяющий текст на возможность перевода в число с плавающей точкой
+        /// </summary>
+        /// <param name="text">Текст для проверки</param>
+        /// <param name="value">Полученное число</param>
+        /// <returns>true, если число корректное, иначе false</returns>
         private bool ValidateFloat(string text, out float value)
         {
             string stringValue = string.Empty;
@@ -239,6 +290,12 @@ namespace Presenter
             }
         }
 
+        /// <summary>
+        /// Метод, проверяющий текст на правильный формат даты
+        /// </summary>
+        /// <param name="text">Текст для проверки</param>
+        /// <param name="value">Полученная дата</param>
+        /// <returns>true, если дата корректная, иначе false</returns>
         private bool ValidateDate(string text, out DateOnly value)
         {
             string stringValue = string.Empty;

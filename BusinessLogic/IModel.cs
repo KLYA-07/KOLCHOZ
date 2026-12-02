@@ -1,60 +1,75 @@
-﻿using Microsoft.EntityFrameworkCore.Metadata.Conventions;
-using Model;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Model;
 
 namespace BusinessLogic
 {
     public interface IModel<T> where T : class
     {
-        public event EventHandler DataChanged;
         /// <summary>
-        /// Метод, добавляющий фермера в список фермеров
+        /// Событие, которое срабатывает при изменении данных.
         /// </summary>
-        /// <param name="farmer"></param>
+        public event EventHandler DataChanged;
+
+        /// <summary>
+        /// Добавляет нового фермера в список.
+        /// </summary>
+        /// <param name="farmerName">Имя фермера.</param>
+        /// <param name="farmerSurname">Фамилия фермера.</param>
+        /// <param name="phoneNumber">Номер телефона.</param>
+        /// <param name="finacialCapital">Финансовый капитал.</param>
+        /// <param name="fieldArea">Площадь земли.</param>
+        /// <param name="farmAddress">Адрес хозяйства.</param>
+        /// <param name="farmType">Тип хозяйства.</param>
+        /// <param name="registrationDate">Дата регистрации.</param>
         public void AddFarmer(string farmerName, string farmerSurname, string phoneNumber, decimal finacialCapital, float fieldArea, string farmAddress, string farmType, DateOnly registrationDate);
 
         /// <summary>
-        /// Метод, удаляющий фермера из списка по заданному индексу
+        /// Удаляет фермера из списка по его ID.
         /// </summary>
-        /// <param name="farmerID">ID фермера</param>
+        /// <param name="farmerID">ID фермера.</param>
         public void RemoveFarmer(int farmerID);
 
         /// <summary>
-        /// Метод, предоставляющий доступ для чтения фермера
+        /// Возвращает фермера по его ID.
         /// </summary>
-        /// <param name="farmerID">ID выбранного фермера</param>
-        /// <returns></returns>
+        /// <param name="farmerID">ID фермера.</param>
+        /// <returns>Найденный фермер.</returns>
         public Farmer ReadFarmer(int farmerID);
 
         /// <summary>
-        /// Метод, меняющий фермера в списке путем замены
+        /// Меняет данные фермера по его ID.
         /// </summary>
-        /// <param name="farmer">Экземпляр фермера, на которого нужно заменить</param>
+        /// <param name="ID">ID фермера.</param>
+        /// <param name="farmerName">Новое имя.</param>
+        /// <param name="farmerSurname">Новая фамилия.</param>
+        /// <param name="phoneNumber">Новый номер телефона.</param>
+        /// <param name="finacialCapital">Новый финансовый капитал.</param>
+        /// <param name="fieldArea">Новая площадь земли.</param>
+        /// <param name="farmAddress">Новый адрес хозяйства.</param>
+        /// <param name="farmType">Новый тип хозяйства.</param>
+        /// <param name="registrationDate">Новая дата регистрации.</param>
         public void ChangeFarmer(int ID, string farmerName, string farmerSurname, string phoneNumber, decimal finacialCapital, float fieldArea, string farmAddress, string farmType, DateOnly registrationDate);
 
         /// <summary>
-        /// Метод, осуществляющий продажу земли между фермерами
+        /// Продаёт землю от одного фермера другому.
         /// </summary>
-        /// <param name="payerFarmerID">ID фермера-покупателя</param>
-        /// <param name="sellerFarmerID">ID фермера-продавца</param>
-        /// <param name="fieldArea">Площадь покупаемой земли</param>
-        /// <returns>1:успешный обмен, 0:недостаточно средств, -1:недостаточно земли</returns>
-        /// 
+        /// <param name="payerFarmerID">ID фермера-покупателя.</param>
+        /// <param name="sellerFarmerID">ID фермера-продавца.</param>
+        /// <param name="fieldArea">Площадь покупаемой земли.</param>
+        /// <param name="cost">Стоимость единицы земли.</param>
+        /// <returns>1 — успешный обмен, 0 — недостаточно средств, -1 — недостаточно земли.</returns>
         public int ExchangeField(int payerFarmerID, int sellerFarmerID, float fieldArea, int cost);
 
         /// <summary>
-        /// Метод, возвращающий список всех фермеров
+        /// Возвращает список всех фермеров.
         /// </summary>
-        /// <returns>Список фермеров</returns>
+        /// <returns>Список фермеров.</returns>
         public List<Farmer> GetAllFarmers();
 
         /// <summary>
-        /// Метод, осуществляющий сортировку списка фермеров по финансовому капиталу
+        /// Возвращает список фермеров с указанным типом хозяйства.
         /// </summary>
+        /// <param name="farmType">Тип хозяйства для фильтрации.</param>
+        /// <returns>Список фермеров с нужным типом хозяйства.</returns>
         public List<Farmer> FarmTypeGroup(string farmType);
     }
 }

@@ -3,6 +3,10 @@ using Model;
 
 namespace BusinessLogic
 {
+    /// <summary>
+    /// Класс логики для работы с фермерами. Через репозиторий сохраняет и читает данные,
+    /// а через сервис выполняет обмен землёй и фильтрацию.
+    /// </summary>
     public class Logic : IModel<Farmer>
     {
         public event EventHandler DataChanged;
@@ -28,7 +32,7 @@ namespace BusinessLogic
         {
             Farmer farmer = repository.ReadAll().Where(f => f.ID == farmerID).FirstOrDefault();
 
-            if(farmer != null)
+            if (farmer != null)
             {
                 repository.Delete(farmer);
 
@@ -61,7 +65,7 @@ namespace BusinessLogic
 
             int result = service.DoFieldExchange(payer, seller, fieldArea, cost);
 
-            if(result == 1)
+            if (result == 1)
             {
                 repository.Update(payer);
                 repository.Update(seller);

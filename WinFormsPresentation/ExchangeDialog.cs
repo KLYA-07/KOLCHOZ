@@ -1,10 +1,11 @@
-﻿using System.ComponentModel;
-using BusinessLogic;
-using Model;
-using Shared;
+﻿using Shared;
 
 namespace WinFormsPresentation
 {
+    /// <summary>
+    /// Форма обмена землёй между двумя фермерами. Показывает данные покупателя
+    /// и продавца, позволяет выбрать площадь и отправить запрос на обмен.
+    /// </summary>
     public partial class ExchangeDialog : Form
     {
         private FarmerDTO payer;
@@ -14,10 +15,10 @@ namespace WinFormsPresentation
         private Action<ExchangeEventArgs> onExchange;
 
         /// <summary>
-        /// Конструктор, который инициализирует форму осуществления купли-продажи между двумя фермерами: устанавливает изначальные значения всех полей формы
+        /// Конструктор формы обмена. Сохраняет делегат обмена, инициализирует
+        /// компоненты формы и ставит площадь обмена в 0.
         /// </summary>
-        /// <param name="payer">Фермер-покупатель</param>
-        /// <param name="seller">Фермер-продавец</param>
+        /// <param name="onExchange">Делегат, который вызывается при подтверждении обмена.</param>
         public ExchangeDialog(Action<ExchangeEventArgs> onExchange)
         {
             this.onExchange = onExchange;
@@ -28,11 +29,12 @@ namespace WinFormsPresentation
         }
 
         /// <summary>
-        /// Метод, настраивающий и отображающий форму обмена землей фермеров
+        /// Заполняет форму данными покупателя, продавца и стоимостью единицы земли,
+        /// затем показывает её.
         /// </summary>
-        /// <param name="cost">Цена за гектар земли</param>
-        /// <param name="payer">Экземпляр фермера-покупателя</param>
-        /// <param name="seller">Экземпляр фермера-продавца</param>
+        /// <param name="cost">Цена за гектар земли.</param>
+        /// <param name="payer">Данные фермера-покупателя.</param>
+        /// <param name="seller">Данные фермера-продавца.</param>
         public void Show(int cost, FarmerDTO payer, FarmerDTO seller)
         {
             this.payer = payer;
@@ -48,10 +50,11 @@ namespace WinFormsPresentation
         }
 
         /// <summary>
-        /// Метод события нажатия кнопки переворота продажи, который меняет местами фермеров и обновляет форму
+        /// Обработчик нажатия кнопки переворота сделки. Меняет местами покупателя
+        /// и продавца и обновляет форму.
         /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
+        /// <param name="sender">Объект отправителя</param>
+        /// <param name="e">Аргументы события</param>
         private void switchButton_Click(object sender, EventArgs e)
         {
             FarmerDTO temp = payer;
@@ -63,7 +66,8 @@ namespace WinFormsPresentation
         }
 
         /// <summary>
-        /// Метод, который обновляет форму и корректирует значение количества выбранного продукта
+        /// Обновляет все поля формы: имена фермеров, капитал покупателя,
+        /// площадь земли продавца и итоговую сумму.
         /// </summary>
         private void Refresh()
         {
@@ -79,7 +83,8 @@ namespace WinFormsPresentation
 
 
         /// <summary>
-        /// Метод, который обновляет итоговую сумму покупки
+        /// Пересчитывает итоговую сумму обмена по введённой площади и стоимости.
+        /// Если площадь введена неправильно, показывает «Ошибка ввода».
         /// </summary>
         private void UpdateSum()
         {
@@ -94,10 +99,11 @@ namespace WinFormsPresentation
         }
 
         /// <summary>
-        /// Метод события нажатия кнопки продажи, который переводит выполнение кода на основную форму, где выполняется логика продажи и возвращение в эту форму
+        /// Обработчик нажатия кнопки обмена. Отправляет через делегат ID фермеров
+        /// и площадь и закрывает форму.
         /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
+        /// <param name="sender">Объект отправителя</param>
+        /// <param name="e">Аргументы события</param>
         private void exchangeButton_Click(object sender, EventArgs e)
         {
             onExchange?.Invoke(new ExchangeEventArgs(payer.ID.ToString(), seller.ID.ToString(), fieldArea.Text));
@@ -106,10 +112,11 @@ namespace WinFormsPresentation
         }
 
         /// <summary>
-        /// Метод события нажатия на клавишу всех полей формы, который принудительно подтвержает ввод при нажатии на Enter
+        /// Обработчик нажатия клавиш в полях формы. По Enter подтверждает ввод
+        /// и снимает фокус с поля.
         /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
+        /// <param name="sender">Объект отправителя</param>
+        /// <param name="e">Аргументы события клавиатуры</param>
         private void LeaveEditingOnEnter(object sender, KeyEventArgs e)
         {
             if (e.KeyCode == Keys.Enter)
@@ -123,10 +130,10 @@ namespace WinFormsPresentation
         }
 
         /// <summary>
-        /// Метод события нажатия кнопки мыши по форме, который принудительно подтверждает ввод при нажатии вне данного поля
+        /// Обработчик клика мышью по форме. Подтверждает ввод и снимает фокус с поля.
         /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
+        /// <param name="sender">Объект отправителя</param>
+        /// <param name="e">Аргументы события мыши</param>
         private void LeaveEditingOnMouseClick(object sender, MouseEventArgs e)
         {
             if (Validate())
@@ -135,6 +142,11 @@ namespace WinFormsPresentation
             }
         }
 
+        /// <summary>
+        /// Обработчик изменения текста в поле площади. Пересчитывает итоговую сумму.
+        /// </summary>
+        /// <param name="sender">Объект отправителя</param>
+        /// <param name="e">Аргументы события</param>
         private void fieldArea_TextChanged(object sender, EventArgs e)
         {
             UpdateSum();

@@ -1,9 +1,11 @@
-using Model;
-using BusinessLogic;
 using Shared;
 
 namespace WinFormsPresentation
 {
+    /// <summary>
+    /// Главная форма WinForms-представления. Реализует интерфейс IView:
+    /// показывает список фермеров и отправляет события презентеру при действиях пользователя.
+    /// </summary>
     public partial class FarmForm : Form, IView
     {
         public event EventHandler<EventArgs> AddFarmerEvent;
@@ -19,9 +21,9 @@ namespace WinFormsPresentation
         private int fieldUnitCost;
 
         /// <summary>
-        /// Конструктор, который инициализирует основную форму: обновляет список фермеров
+        /// Конструктор формы. Инициализирует компоненты, выбирает первый тип хозяйства
+        /// в списке и создаёт пустой список ID фермеров.
         /// </summary>
-        /// <param name="logic"></param>
         public FarmForm()
         {
             InitializeComponent();
@@ -93,20 +95,22 @@ namespace WinFormsPresentation
         }
 
         /// <summary>
-        /// Метод события нажатия кнопки добавления фермера, который осуществляет бизнес-логику добавления фермера, открывает диалог настройки фермера и обновляет ListBox фермеров
+        /// Обработчик нажатия кнопки добавления фермера. Вызывает событие добавления,
+        /// которое обрабатывает презентер.
         /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
+        /// <param name="sender">Объект отправителя</param>
+        /// <param name="e">Аргументы события</param>
         private void addButton_Click(object sender, EventArgs e)
         {
             AddFarmerEvent?.Invoke(this, EventArgs.Empty);
         }
 
         /// <summary>
-        /// Метод события нажатия кнопки изменения фермера, который открывает диалог настройки фермера и осуществляет бизнес-функцию изменения фермера
+        /// Обработчик нажатия кнопки изменения фермера. Проверяет, что выбран ровно один фермер,
+        /// и вызывает событие запроса фермера для настройки.
         /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
+        /// <param name="sender">Объект отправителя</param>
+        /// <param name="e">Аргументы события</param>
         private void changeFarmer_Click(object sender, EventArgs e)
         {
             if (farmerList.SelectedItems.Count != 1)
@@ -121,10 +125,11 @@ namespace WinFormsPresentation
         }
 
         /// <summary>
-        /// Метод события нажатия кнопки удаления фермера, который осуществляет бизнес-функцию удаления фермера и обновляет ListBox фермеров
+        /// Обработчик нажатия кнопки удаления фермера. Проверяет выбор, спрашивает подтверждение
+        /// и вызывает событие удаления фермера.
         /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
+        /// <param name="sender">Объект отправителя</param>
+        /// <param name="e">Аргументы события</param>
         private void removeButton_Click(object sender, EventArgs e)
         {
             if (farmerList.SelectedItems.Count == 1)
@@ -145,10 +150,11 @@ namespace WinFormsPresentation
         }
 
         /// <summary>
-        /// Метод события нажатия кнопки чтения фермера, который осуществляет бизнес-функцию чтения фермера и открывает диалог чтения фермера
+        /// Обработчик нажатия кнопки чтения фермера. Проверяет, что выбран ровно один фермер,
+        /// и вызывает событие чтения фермера.
         /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
+        /// <param name="sender">Объект отправителя</param>
+        /// <param name="e">Аргументы события</param>
         private void readFarmer_Click(object sender, EventArgs e)
         {
             if (farmerList.SelectedItems.Count != 1)
@@ -163,10 +169,11 @@ namespace WinFormsPresentation
         }
 
         /// <summary>
-        /// Метод события нажатия кнопки продажи урожая фермеров, который открывает диалог купли-продажи урожая фермеров и после подтверждения продажи осуществляет бизнес-функцию продажи в логике
+        /// Обработчик нажатия кнопки обмена землёй. Проверяет, что выбраны два фермера,
+        /// и вызывает событие запроса данных для обмена.
         /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
+        /// <param name="sender">Объект отправителя</param>
+        /// <param name="e">Аргументы события</param>
         private void exchangeProduct_Click(object sender, EventArgs e)
         {
             if (farmerList.SelectedItems.Count != 2)
@@ -182,10 +189,11 @@ namespace WinFormsPresentation
         }
 
         /// <summary>
-        /// Метод события нажатия на кнопку отображения группы фермеров по типу фермерства
+        /// Обработчик нажатия кнопки фильтрации. Вызывает событие выбора типа хозяйства,
+        /// передавая выбранный тип из списка.
         /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
+        /// <param name="sender">Объект отправителя</param>
+        /// <param name="e">Аргументы события</param>
         private void groupByType_Click(object sender, EventArgs e)
         {
             FarmTypeEvent?.Invoke(this, new FarmTypeEventArgs(farmType.Text));

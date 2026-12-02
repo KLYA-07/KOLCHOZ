@@ -2,6 +2,9 @@
 
 namespace BusinessLogic
 {
+    /// <summary>
+    /// Класс бизнес-логики: выполняет обмен землёй между фермерами и фильтрацию по типу хозяйства.
+    /// </summary>
     public class BusinessService : IBusinessService
     {
         public int DoFieldExchange(Farmer payer, Farmer seller, float fieldArea, int cost)
