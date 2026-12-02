@@ -1,5 +1,6 @@
 ﻿using DataAccessLayer;
 using Model;
+using Shared;
 
 namespace BusinessLogic
 {
@@ -9,7 +10,7 @@ namespace BusinessLogic
     /// </summary>
     public class Logic : IModel<Farmer>
     {
-        public event EventHandler DataChanged;
+        public event EventHandler<FarmersEventArgs> DataChanged;
         private IRepository<Farmer> repository;
         private IBusinessService service;
 
@@ -85,7 +86,7 @@ namespace BusinessLogic
 
         private void OnDataChanged()
         {
-            DataChanged?.Invoke(this, EventArgs.Empty);
+            DataChanged?.Invoke(this, new FarmersEventArgs(GetAllFarmers().Select(farmer => new FarmerDTO(farmer.ID, farmer.farmerName, farmer.farmerSurname, farmer.phoneNumber, farmer.finacialCapital, farmer.fieldArea, farmer.farmAddress, farmer.farmType, farmer.registrationDate)).ToList()));
         }
     }
 }

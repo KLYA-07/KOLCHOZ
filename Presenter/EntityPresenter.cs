@@ -153,9 +153,9 @@ namespace Presenter
         /// </summary>
         /// <param name="sender">Объект отправителя</param>
         /// <param name="e">Аргументы</param>
-        private void OnDataChanged(object? sender, EventArgs e)
+        private void OnDataChanged(object? sender, FarmersEventArgs e)
         {
-            ShowAllFarmers();
+            view.ShowFarmers(e.farmers);
         }
 
         /// <summary>

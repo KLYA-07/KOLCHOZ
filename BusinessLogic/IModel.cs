@@ -1,4 +1,5 @@
 ﻿using Model;
+using Shared;
 
 namespace BusinessLogic
 {
@@ -7,7 +8,7 @@ namespace BusinessLogic
         /// <summary>
         /// Событие, которое срабатывает при изменении данных.
         /// </summary>
-        public event EventHandler DataChanged;
+        public event EventHandler<FarmersEventArgs> DataChanged;
 
         /// <summary>
         /// Добавляет нового фермера в список.
