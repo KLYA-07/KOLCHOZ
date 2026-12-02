@@ -152,7 +152,7 @@ namespace Presenter
         /// Обновление списка фермеров при изменении данных в модели
         /// </summary>
         /// <param name="sender">Объект отправителя</param>
-        /// <param name="e">Аргументы</param>
+        /// <param name="e">Аргумент со всеми фермерами для обновления списка</param>
         private void OnDataChanged(object? sender, FarmersEventArgs e)
         {
             view.ShowFarmers(e.farmers);
