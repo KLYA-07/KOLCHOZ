@@ -80,7 +80,7 @@ namespace Presenter
 
             if (ValidateText(e.farmerName, out string farmerName) &&
                 ValidateText(e.farmerSurname, out string farmerSurname) &&
-                ValidateText(e.phoneNumber, out string phoneNumber) &&
+                ValidatePhoneNumber(e.phoneNumber, out string phoneNumber) &&
                 ValidateFloat(e.finacialCapital, out float finacialCapital) &&
                 ValidateFloat(e.fieldArea, out float fieldArea) &&
                 ValidateText(e.farmAddress, out string farmAddress) &&
@@ -252,7 +252,7 @@ namespace Presenter
             }
             else
             {
-                view.ShowError("В этом поле разрешены только неотрицательные числа.");
+                view.ShowError("Пустое значение.");
                 value = 0;
                 return false;
             }
@@ -284,7 +284,7 @@ namespace Presenter
             }
             else
             {
-                view.ShowError("В этом поле разрешены только неотрицательные числа.");
+                view.ShowError("Пустое значение.");
                 value = 0;
                 return false;
             }
@@ -316,8 +316,70 @@ namespace Presenter
             }
             else
             {
-                view.ShowError("Неверный формат даты.");
+                view.ShowError("Пустое значение.");
                 value = DateOnly.MinValue;
+                return false;
+            }
+        }
+
+        /// <summary>
+        /// Проверяет, что номер телефона — это последовательность цифр,
+        /// возможно с '+' в начале.
+        /// </summary>
+        /// <param name="text">Текст для проверки.</param>
+        /// <param name="value">Обрезанный номер телефона, если проверка прошла.</param>
+        /// <returns>true, если номер корректный, иначе false.</returns>
+        private bool ValidatePhoneNumber(string text, out string value)
+        {
+            string stringValue = string.Empty;
+
+            if (ValidateText(text, out stringValue))
+            {
+                if (stringValue[0] != '+' && !char.IsDigit(stringValue[0]))
+                {
+                    ShowError();
+
+                    value = string.Empty;
+                    return false;
+                }
+
+                bool allDigits = true;
+                for (int i = 1; i < stringValue.Length; i++)
+                {
+                    if (!char.IsDigit(stringValue[i]))
+                    {
+                        allDigits = false;
+                        break;
+                    }
+                }
+
+                if (stringValue[0] == '+' && stringValue.Length < 2)
+                {
+                    ShowError();
+
+                    value = string.Empty;
+                    return false;
+                }
+                if (!allDigits)
+                {
+                    ShowError();
+
+                    value = string.Empty;
+                    return false;
+                }
+
+                value = stringValue;
+                return true;
+
+                void ShowError()
+                {
+                    view.ShowError("Номер должен представлять из себя последовательность цифр с '+' в начале или без него.");
+                }
+            }
+            else
+            {
+                view.ShowError("Пустое значение.");
+                value = string.Empty;
                 return false;
             }
         }
