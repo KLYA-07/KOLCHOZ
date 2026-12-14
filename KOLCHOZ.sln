@@ -17,9 +17,9 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Shared", "Shared\Shared.csp
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WinFormsPresentation", "WinFormsPresentation\WinFormsPresentation.csproj", "{22147E75-9560-BA3C-A448-E7450F192EA7}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WPF Presentation", "WPF Presentation\WPF Presentation.csproj", "{F7461BC9-BD38-444C-99BE-508F4801228F}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VM", "VM\VM.csproj", "{0BBCAB20-3CA4-42D9-8C30-522E928D20E3}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VM", "ViewModel\VM.csproj", "{FD66CC35-AA70-4235-82DF-2D6FC39B5C48}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WPF Presentation", "WPF Presentation1\WPF Presentation.csproj", "{C8AB1670-0789-49A1-A6CA-4A7DE9A83ADE}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -55,14 +55,14 @@ Global
 		{22147E75-9560-BA3C-A448-E7450F192EA7}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{22147E75-9560-BA3C-A448-E7450F192EA7}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{22147E75-9560-BA3C-A448-E7450F192EA7}.Release|Any CPU.Build.0 = Release|Any CPU
-		{F7461BC9-BD38-444C-99BE-508F4801228F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{F7461BC9-BD38-444C-99BE-508F4801228F}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{F7461BC9-BD38-444C-99BE-508F4801228F}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{F7461BC9-BD38-444C-99BE-508F4801228F}.Release|Any CPU.Build.0 = Release|Any CPU
-		{FD66CC35-AA70-4235-82DF-2D6FC39B5C48}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{FD66CC35-AA70-4235-82DF-2D6FC39B5C48}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{FD66CC35-AA70-4235-82DF-2D6FC39B5C48}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{FD66CC35-AA70-4235-82DF-2D6FC39B5C48}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0BBCAB20-3CA4-42D9-8C30-522E928D20E3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0BBCAB20-3CA4-42D9-8C30-522E928D20E3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0BBCAB20-3CA4-42D9-8C30-522E928D20E3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0BBCAB20-3CA4-42D9-8C30-522E928D20E3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C8AB1670-0789-49A1-A6CA-4A7DE9A83ADE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C8AB1670-0789-49A1-A6CA-4A7DE9A83ADE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C8AB1670-0789-49A1-A6CA-4A7DE9A83ADE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C8AB1670-0789-49A1-A6CA-4A7DE9A83ADE}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
