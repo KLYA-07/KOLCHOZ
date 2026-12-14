@@ -9,6 +9,7 @@ namespace VM
 {
     public class ViewModelManager: IViewModelManager
     {
-        
+        public event Action<ViewModel> ViewModelOpened;
+        public event Action<ViewModel> ViewModelClosed;
     }
 }
