@@ -8,5 +8,6 @@ namespace WPF_Presentation
 {
     internal class ViewManager
     {
+
     }
 }

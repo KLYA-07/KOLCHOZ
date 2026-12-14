@@ -19,7 +19,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WinFormsPresentation", "Win
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WPF Presentation", "WPF Presentation\WPF Presentation.csproj", "{F7461BC9-BD38-444C-99BE-508F4801228F}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ViewModel", "ViewModel\ViewModel.csproj", "{FD66CC35-AA70-4235-82DF-2D6FC39B5C48}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VM", "ViewModel\VM.csproj", "{FD66CC35-AA70-4235-82DF-2D6FC39B5C48}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
