@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace WPF_Presentation
 {
-    internal class ViewManager
+    public class ViewManager
     {
 
     }

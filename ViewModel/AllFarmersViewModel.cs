@@ -8,6 +8,19 @@ namespace VM
 {
     public class AllFarmersViewModel: ViewModel
     {
-
+        public ObservableCollection<FarmerDTO> FarmersDTO {  get; set; }
+        private FarmerDTO newFarmerDTO;
+        public FarmerDTO NewFarmerDTO
+        {
+            get
+            {
+                return this.newFarmerDTO;
+            }
+            set
+            {
+                newFarmerDTO = value;
+                OnPropertyChanged("NewFarmerDTO")
+            }
+        }
     }
 }

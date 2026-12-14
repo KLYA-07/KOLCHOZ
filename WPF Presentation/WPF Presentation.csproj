@@ -55,6 +55,9 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="AllFarmersView.cs" />
+    <Compile Include="ExchangeView.cs" />
+    <Compile Include="ReadFarmerView.cs" />
     <Compile Include="View.cs" />
     <Compile Include="ViewManager.cs" />
     <Page Include="MainWindow.xaml">
