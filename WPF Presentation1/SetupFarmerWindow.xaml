@@ -1,0 +1,29 @@
+﻿<Window x:Class="WPF_Presentation.SetupFarmerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WPF_Presentation"
+        mc:Ignorable="d"
+        Title="SetupFarmerWindow" Height="450" Width="450">
+    <Grid>
+        <Label Content="Настройка фермера" HorizontalAlignment="Center" Margin="0,10,0,0" VerticalAlignment="Top" FontSize="15"/>
+        <Label Content="Имя фермера:" HorizontalAlignment="Left" Margin="10,55,0,0" VerticalAlignment="Top"/>
+        <Label Content="Фамилия фермера:" HorizontalAlignment="Left" Margin="10,81,0,0" VerticalAlignment="Top"/>
+        <Label Content="Номер телефона:" HorizontalAlignment="Left" Margin="10,107,0,0" VerticalAlignment="Top"/>
+        <Label Content="Финансовый капитал:" HorizontalAlignment="Left" Margin="10,133,0,0" VerticalAlignment="Top"/>
+        <Label Content="Размер поля:" HorizontalAlignment="Left" Margin="10,159,0,0" VerticalAlignment="Top"/>
+        <Label Content="Адрес фермы:" HorizontalAlignment="Left" Margin="10,185,0,0" VerticalAlignment="Top"/>
+        <Label Content="Тип фермы:" HorizontalAlignment="Left" Margin="10,211,0,0" VerticalAlignment="Top"/>
+        <Label Content="Дата регистрации:" HorizontalAlignment="Left" Margin="10,237,0,0" VerticalAlignment="Top"/>
+        <TextBox HorizontalAlignment="Left" Margin="265,59,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="159"/>
+        <TextBox HorizontalAlignment="Left" Margin="265,85,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="159"/>
+        <TextBox HorizontalAlignment="Left" Margin="265,111,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="159"/>
+        <TextBox HorizontalAlignment="Left" Margin="265,137,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="159"/>
+        <TextBox HorizontalAlignment="Left" Margin="265,163,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="159"/>
+        <TextBox HorizontalAlignment="Left" Margin="265,189,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="159"/>
+        <TextBox HorizontalAlignment="Left" Margin="265,215,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="159"/>
+        <DatePicker HorizontalAlignment="Left" Margin="265,238,0,0" VerticalAlignment="Top" Width="159" Height="25"/>
+        <Button Content="Сохранить" HorizontalAlignment="Center" Margin="0,321,0,0" VerticalAlignment="Top" Width="149"/>
+    </Grid>
+</Window>

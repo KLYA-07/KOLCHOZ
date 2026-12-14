@@ -1,0 +1,29 @@
+﻿<Window x:Class="WPF_Presentation.ExchangeWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WPF_Presentation"
+        mc:Ignorable="d"
+        Title="ExchangeWindow" Height="350" Width="600">
+    <Grid>
+        <Label Content="Обмен землей" HorizontalAlignment="Center" Margin="0,10,0,0" VerticalAlignment="Top" FontSize="15"/>
+        <Label Content="Цена за гектар:" HorizontalAlignment="Center" Margin="0,40,0,0" VerticalAlignment="Top"/>
+        <GroupBox Header="Покупатель" Margin="10,71,313,131">
+            <Grid Height="103">
+                <Label Content="Имеющийся капитал:" HorizontalAlignment="Left" Margin="10,9,0,0" VerticalAlignment="Top"/>
+                <Label Content="Площадь земли для покупки:" HorizontalAlignment="Left" Margin="10,40,0,0" VerticalAlignment="Top"/>
+                <TextBox HorizontalAlignment="Center" Margin="0,66,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="245"/>
+            </Grid>
+        </GroupBox>
+        <GroupBox Header="Продавец" Margin="313,71,10,131">
+            <Grid Height="103">
+                <Label Content="Площадь имеющейся земли:" HorizontalAlignment="Left" Margin="10,9,0,0" VerticalAlignment="Top"/>
+                <Label Content="Итоговая сумма:" HorizontalAlignment="Left" Margin="10,52,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.55,-0.088"/>
+            </Grid>
+        </GroupBox>
+        <Button Content="Поменять местами" HorizontalAlignment="Center" Margin="0,208,0,0" VerticalAlignment="Top" Width="128"/>
+        <Button Content="Совершить обмен" HorizontalAlignment="Center" Margin="0,263,0,0" VerticalAlignment="Top" Width="196"/>
+
+    </Grid>
+</Window>
