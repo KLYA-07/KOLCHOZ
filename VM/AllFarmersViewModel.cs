@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Shared;
+﻿using Shared;
 using System.Collections.ObjectModel;
 using Microsoft.EntityFrameworkCore.Metadata;
 
@@ -20,21 +15,58 @@ namespace VM
                 return VMType.AllFarmers;
             } 
         }
-        public ObservableCollection<FarmerDTO> FarmersDTO {  get; set; }
-        public FarmerDTO CurrentFarmerDTO { set; get; }
+        public ObservableCollection<FarmerDTO> AllFarmersDTO { get; set; }
+        public FarmerDTO CurrentFarmerDTO
+        {
+            get
+            {
+                return currentFarmerDTO;
+            }
+            set
+            {
+                if(currentFarmerDTO != value)
+                {
+                    currentFarmerDTO = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
         private FarmerDTO currentFarmerDTO;
+
+        public ObservableCollection<string> FarmTypes { get; set; }
+        public string CurrentFarmType
+        {
+            get
+            {
+                return currentFarmType;
+            }
+            set
+            {
+                if(currentFarmType != value)
+                {
+                    currentFarmType = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+        private string currentFarmType;
+
         public RelayCommand AddNewFarmerCommand { get; set; }
         public RelayCommand RemoveFarmerCommand { get; set; }
+        public RelayCommand ReadFarmerCommand { get; set; }
+        public RelayCommand SetupFarmerCommand { get; set; }
+        public RelayCommand ExchangeCommand { get; set; }
+        public RelayCommand FarmTypeGroupCommand { get; set; }
         
         private void RemoveFarmer() 
         {
-            FarmersDTO.Remove(CurrentFarmerDTO);
+            AllFarmersDTO.Remove(CurrentFarmerDTO);
             CurrentFarmerDTO = null;
         }
         private void AddFarmer()
         {
             CurrentFarmerDTO = new FarmerDTO(0, "Иван", "Иванов", "+1234567890", 10000, 20, "Улица Пушкина, дом Колотушкина", "Смешанный", DateOnly.FromDateTime(DateTime.Now));
-            FarmersDTO.Add(CurrentFarmerDTO);
+            AllFarmersDTO.Add(CurrentFarmerDTO);
         }
         public void ReadFarmer()
         {
@@ -45,7 +77,7 @@ namespace VM
             this.model = model;
             this.VMManager = VMManager;
 
-            FarmersDTO= new ObservableCollection<FarmerDTO>();
+            AllFarmersDTO= new ObservableCollection<FarmerDTO>();
             CurrentFarmerDTO = new FarmerDTO(0);
 
             AddNewFarmerCommand = new RelayCommand(AddFarmer);
