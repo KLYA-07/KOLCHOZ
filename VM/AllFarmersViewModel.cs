@@ -3,24 +3,34 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Shared;
+using System.Collections.ObjectModel;
 
 namespace VM
 {
     public class AllFarmersViewModel: ViewModel
     {
         public ObservableCollection<FarmerDTO> FarmersDTO {  get; set; }
-        private FarmerDTO newFarmerDTO;
-        public FarmerDTO NewFarmerDTO
+        public FarmerDTO CurrentFarmerDTO { set; get; }
+        private FarmerDTO currentFarmerDTO;
+        public RelayCommand AddNewFarmerCommand { get; set; }
+        public RelayCommand RemoveFarmerCommand { get; set; }
+        
+        private void RemoveFarmer() {
+            FarmersDTO.Remove(CurrentFarmerDTO);
+            CurrentFarmerDTO = null;
+        }
+        private void AddFarmer()
         {
-            get
-            {
-                return this.newFarmerDTO;
-            }
-            set
-            {
-                newFarmerDTO = value;
-                OnPropertyChanged("NewFarmerDTO")
-            }
+            CurrentFarmerDTO = new FarmerDTO(0, "Иван", "Иванов", "+1234567890", 10000, 20, "Улица Пушкина, дом Колотушкина", "Смешанный", DateOnly.FromDateTime(DateTime.Now));
+            FarmersDTO.Add(CurrentFarmerDTO);
+        }
+        public AllFarmersViewModel() {
+            FarmersDTO= new ObservableCollection<FarmerDTO>();
+            CurrentFarmerDTO = new FarmerDTO(0);
+
+            AddNewFarmerCommand = new RelayCommand(AddFarmer);
+            RemoveFarmerCommand = 
         }
     }
 }

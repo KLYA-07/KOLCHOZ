@@ -6,8 +6,9 @@ namespace VM
 {
     public abstract class ViewModel: INotifyPropertyChanged
     {
+        
         public event PropertyChangedEventHandler PropertyChanged;
-        public RelayCommand RlayCmnd = new RelayCommand();
+        
         protected void OnPropertyChanged([CallerMemberName] string propertyName = null)
         {
             if (PropertyChanged != null)
@@ -15,5 +16,7 @@ namespace VM
                 PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
             }
         }
+        
+        
     }
 }

@@ -4,23 +4,30 @@ namespace VM
 {
     public class RelayCommand : ICommand
     {
-        private readonly Action<object?> _execute;
-        private readonly Func<object?, bool>? _canExecute;
+        public event EventHandler CanExecuteChanged;
 
-        public RelayCommand(Action<object?> execute, Func<object?, bool>? canExecute = null)
+        private event Action _execute;
+        private event Func<bool> _canExecute;
+
+        public RelayCommand(Action Execute)
         {
-            _execute = execute ?? throw new ArgumentNullException(nameof(execute));
-            _canExecute = canExecute;
+            _execute = Execute;
         }
 
-        public bool CanExecute(object? parameter) => _canExecute?.Invoke(parameter) ?? true;
-
-        public void Execute(object? parameter) => _execute(parameter);
-
-        public event EventHandler? CanExecuteChanged
+        public RelayCommand(Action Execute, Func<bool> CanExecute)
         {
-            add => CommandManager.RequerySuggested += value;
-            remove => CommandManager.RequerySuggested -= value;
+            _execute = Execute;
+            _canExecute = CanExecute;
+        }
+
+        public void Execute(object parameter)
+        {
+            _execute();
+        }
+
+        public bool CanExecute(object parameter)
+        {
+            return _canExecute == null ? true : _canExecute();
         }
     }
 }
