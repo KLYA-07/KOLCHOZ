@@ -10,5 +10,20 @@ namespace VM
     {
         event Action<ViewModel> ViewModelOpened;
         event Action<ViewModel> ViewModelClosed;
+        public void OpenAllFarmer()
+        {
+        }
+        public void OpenExchange()
+        {
+        }
+        public void OpenReadFarmer()
+        {
+        }
+        public void OpenSetupFarmer()
+        {
+        }
+        public void CloseView(ViewModel model)
+        {
+        }
     }
 }

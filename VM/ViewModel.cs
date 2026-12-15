@@ -6,7 +6,7 @@ namespace VM
 {
     public abstract class ViewModel: INotifyPropertyChanged
     {
-        
+        public abstract VMType type { get;}
         public event PropertyChangedEventHandler PropertyChanged;
         
         protected void OnPropertyChanged([CallerMemberName] string propertyName = null)
@@ -17,6 +17,9 @@ namespace VM
             }
         }
         
-        
+        public virtual void OnClosed()
+        {
+
+        }
     }
 }
