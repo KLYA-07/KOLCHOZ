@@ -17,7 +17,7 @@ namespace VM
         }
         public void OpenExchange(FarmerDTO payerFarmer)
         {
-            List<Farmer> farmers = model.GetAllFarmers();
+            List<Farmer> farmers = model.GetAllFarmers().Where(f => f.ID != payerFarmer.ID).ToList();
             Farmer sellerFarmer = farmers[new Random().Next(0, farmers.Count)];
             FarmerDTO sellerDTO = new FarmerDTO(sellerFarmer.ID, sellerFarmer.farmerName, sellerFarmer.farmerSurname, sellerFarmer.phoneNumber, sellerFarmer.finacialCapital, sellerFarmer.fieldArea, sellerFarmer.farmAddress, sellerFarmer.farmType, sellerFarmer.registrationDate);
 

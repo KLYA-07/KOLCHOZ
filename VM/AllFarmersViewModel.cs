@@ -139,7 +139,7 @@ namespace VM
 
         public void FarmTypeGroup()
         {
-            if(currentFarmType != string.Empty)
+            if(currentFarmType != "Все")
             {
                 AllFarmersDTO = new ObservableCollection<FarmerDTO>(model.FarmTypeGroup(currentFarmType).Select(ToDTO));
             }

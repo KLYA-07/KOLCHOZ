@@ -18,15 +18,6 @@ namespace VM
             }
         }
 
-        public string Name { get; set; }
-        public string Surname { get; set; }
-        public string PhoneNumber { get; set; }
-        public string FinancialCapital { get; set; }
-        public string FieldArea { get; set; }
-        public string FarmAddress { get; set; }
-        public string FarmType { get; set; }
-        public string RegistrationDate { get; set; }
-
         public FarmerDTO Farmer
         {
             get
@@ -35,7 +26,11 @@ namespace VM
             }
             set
             {
-
+                if(farmer != value && value != null)
+                {
+                    farmer = value;
+                    OnPropertyChanged();
+                }
             }
         }
         private FarmerDTO farmer;
@@ -44,14 +39,7 @@ namespace VM
         {
             this.VMManager = VMManager;
 
-            Name = "Имя фермера: " + farmer.farmerName;
-            Surname = "Фамилия фермера: " + farmer.farmerSurname;
-            PhoneNumber = "Номер телефона: " + farmer.phoneNumber;
-            FinancialCapital = "Финансовый капитал: " + farmer.finacialCapital.ToString();
-            FieldArea = "Площадь поля: " + farmer.fieldArea.ToString();
-            FarmAddress = "Адрес фермы: " + farmer.farmAddress.ToString();
-            FarmType = "Тип фермерства: " + farmer.farmType.ToString();
-            RegistrationDate = "Дата регистрации: " +  farmer.registrationDate.ToString();
+            Farmer = farmer;
         }
     }
 }

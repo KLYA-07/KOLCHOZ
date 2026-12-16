@@ -17,14 +17,14 @@
         <Label Content="Тип фермерства:" HorizontalAlignment="Left" Margin="48,201,0,0" VerticalAlignment="Top"/>
         <Label Content="Дата регистрации:" HorizontalAlignment="Left" Margin="48,227,0,0" VerticalAlignment="Top"/>
 
-        <Label Content="{Binding Name}" HorizontalAlignment="Left" Margin="140,53,0,0" VerticalAlignment="Top"/>
-        <Label Content="{Binding Surname}" HorizontalAlignment="Left" Margin="165,79,0,0" VerticalAlignment="Top"/>
-        <Label Content="{Binding PhoneNumber}" HorizontalAlignment="Left" Margin="153,108,0,0" VerticalAlignment="Top"/>
-        <Label Content="{Binding FinancialCapital}" HorizontalAlignment="Left" Margin="177,131,0,0" VerticalAlignment="Top"/>
-        <Label Content="{Binding FieldArea}" HorizontalAlignment="Left" Margin="143,157,0,0" VerticalAlignment="Top"/>
-        <Label Content="{Binding FarmAddress}" HorizontalAlignment="Left" Margin="136,183,0,0" VerticalAlignment="Top"/>
-        <Label Content="{Binding FarmType}" HorizontalAlignment="Left" Margin="150,209,0,0" VerticalAlignment="Top"/>
-        <Label Content="{Binding RegistrationDate}" HorizontalAlignment="Left" Margin="160,235,0,0" VerticalAlignment="Top"/>
+        <Label Content="{Binding Farmer.farmerName}" HorizontalAlignment="Left" Margin="140,45,0,0" VerticalAlignment="Top"/>
+        <Label Content="{Binding Farmer.farmerSurname}" HorizontalAlignment="Left" Margin="165,71,0,0" VerticalAlignment="Top"/>
+        <Label Content="{Binding Farmer.phoneNumber}" HorizontalAlignment="Left" Margin="153,97,0,0" VerticalAlignment="Top"/>
+        <Label Content="{Binding Farmer.finacialCapital}" HorizontalAlignment="Left" Margin="177,123,0,0" VerticalAlignment="Top"/>
+        <Label Content="{Binding Farmer.fieldArea}" HorizontalAlignment="Left" Margin="143,149,0,0" VerticalAlignment="Top"/>
+        <Label Content="{Binding Farmer.farmAddress}" HorizontalAlignment="Left" Margin="136,175,0,0" VerticalAlignment="Top"/>
+        <Label Content="{Binding Farmer.farmType}" HorizontalAlignment="Left" Margin="150,201,0,0" VerticalAlignment="Top"/>
+        <Label Content="{Binding Farmer.registrationDate}" HorizontalAlignment="Left" Margin="160,227,0,0" VerticalAlignment="Top"/>
 
     </Grid>
 </local:View>
