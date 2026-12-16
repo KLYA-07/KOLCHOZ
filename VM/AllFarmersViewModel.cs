@@ -20,7 +20,16 @@ namespace VM
             } 
         }
 
-        public ObservableCollection<FarmerDTO> AllFarmersDTO { get; set; }
+        private ObservableCollection<FarmerDTO> allFarmersDTO = new();
+        public ObservableCollection<FarmerDTO> AllFarmersDTO
+        {
+            get => allFarmersDTO;
+            set 
+            { 
+                allFarmersDTO = value; 
+                OnPropertyChanged(); 
+            }
+        }
         public FarmerDTO CurrentFarmerDTO
         {
             get
