@@ -26,13 +26,38 @@ namespace VM
             }
         }
 
-        public string CapitalLeft
+        public FarmerDTO PayerFarmer
         {
             get
             {
-                return "Имеющийся капитал: " + payerFarmer.finacialCapital.ToString();
+                return payerFarmer;
+            }
+            set
+            {
+                if(payerFarmer != null && payerFarmer != value)
+                {
+                    payerFarmer = value;
+                    OnPropertyChanged();
+                }
             }
         }
+
+        public FarmerDTO SellerFarmer
+        {
+            get
+            {
+                return sellerFarmer;
+            }
+            set
+            {
+                if (sellerFarmer != null && sellerFarmer != value)
+                {
+                    sellerFarmer = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
         public string FieldLeft
         {
             get
@@ -74,8 +99,8 @@ namespace VM
             }
         }
 
-        public RelayCommand SwitchCommand;
-        public RelayCommand ExchangeCommand;
+        public RelayCommand SwitchCommand { get; set; }
+        public RelayCommand ExchangeCommand { get; set; }
 
         public ExchangeViewModel(IModel<Farmer> model, IViewModelManager VMManager, FarmerDTO payerFarmer, FarmerDTO sellerFarmer)
         {
@@ -90,9 +115,9 @@ namespace VM
 
         public void Switch()
         {
-            FarmerDTO payer = sellerFarmer;
-            sellerFarmer = payerFarmer;
-            payerFarmer = payer;
+            FarmerDTO payer = SellerFarmer;
+            SellerFarmer = PayerFarmer;
+            PayerFarmer = payer;
         }
 
         public void Exchange()

@@ -11,15 +11,22 @@
         <Label Content="{Binding FieldUnitCost}" HorizontalAlignment="Center" Margin="0,40,0,0" VerticalAlignment="Top"/>
         <GroupBox Header="Покупатель" Margin="10,71,313,131">
             <Grid Height="103">
-                <Label Content="{Binding CapitalLeft}" HorizontalAlignment="Left" Margin="10,9,0,0" VerticalAlignment="Top"/>
-                <Label Content="Площадь земли для покупки:" HorizontalAlignment="Left" Margin="10,40,0,0" VerticalAlignment="Top"/>
-                <TextBox HorizontalAlignment="Center" Margin="0,66,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="245"/>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="42*"/>
+                    <ColumnDefinition Width="223*"/>
+                </Grid.ColumnDefinitions>
+                <Label Content="Имеющийся капитал:" HorizontalAlignment="Left" Margin="10,26,0,0" VerticalAlignment="Top" Grid.ColumnSpan="2"/>
+                <Label Content="{Binding PayerFarmer.finacialCapital}" HorizontalAlignment="Left" Margin="96,34,0,0" VerticalAlignment="Top" Grid.Column="1"/>
+                <Label Content="Площадь земли для покупки:" HorizontalAlignment="Left" Margin="10,52,0,0" VerticalAlignment="Top" Grid.ColumnSpan="2"/>
+                <TextBox HorizontalAlignment="Left" Margin="10,78,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="245" Grid.ColumnSpan="2"/>
+                <Label Content="{Binding PayerFarmer.farmerSurname}" HorizontalAlignment="Left" Margin="10,0,0,0" VerticalAlignment="Top" Grid.ColumnSpan="2"/>
             </Grid>
         </GroupBox>
         <GroupBox Header="Продавец" Margin="313,71,10,131">
             <Grid Height="103">
-                <Label Content="{Binding FieldLeft}" HorizontalAlignment="Left" Margin="10,9,0,0" VerticalAlignment="Top"/>
-                <Label Content="{Binding TotalCost}" HorizontalAlignment="Left" Margin="10,52,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.55,-0.088"/>
+                <Label Content="{Binding SellerFarmer.farmerSurname}" HorizontalAlignment="Left" Margin="10,0,0,0" VerticalAlignment="Top"/>
+                <Label Content="Итоговая стоимость:" HorizontalAlignment="Left" Margin="10,52,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.55,-0.088"/>
+                <Label Content="{Binding SellerFarmer.fieldArea}" HorizontalAlignment="Left" Margin="133,60,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.55,-0.088"/>
             </Grid>
         </GroupBox>
         <Button Content="Поменять местами" HorizontalAlignment="Center" Margin="0,208,0,0" VerticalAlignment="Top" Width="128" Command="{Binding SwitchCommand}"/>

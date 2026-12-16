@@ -161,7 +161,7 @@ namespace VM
         }
         private DateTime registrationDate;
 
-        public RelayCommand SaveCommand;
+        public RelayCommand SaveCommand { get; set; }
 
 
         public SetupFarmerViewModel(IModel<Farmer> model, IViewModelManager VMManager, FarmerDTO farmer)
