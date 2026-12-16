@@ -6,7 +6,7 @@ namespace WPF_Presentation
     {
         public View()
         {
-
+            
         }
     }
 }

@@ -1,6 +1,8 @@
 ﻿using Model;
 using Ninject;
 using BusinessLogic;
+using Shared;
+using System.Text.Unicode;
 
 namespace VM
 {
@@ -11,20 +13,23 @@ namespace VM
         public event Action<ViewModel> ViewModelClosed;
         public void OpenAllFarmer()
         {
-            ViewModelOpened?.Invoke(new AllFarmersViewModel());
+            ViewModelOpened?.Invoke(new AllFarmersViewModel(model, this));
+        }
+        public void OpenExchange(FarmerDTO payerFarmer)
+        {
+            List<Farmer> farmers = model.GetAllFarmers();
+            Farmer sellerFarmer = farmers[new Random().Next(0, farmers.Count)];
+            FarmerDTO sellerDTO = new FarmerDTO(sellerFarmer.ID, sellerFarmer.farmerName, sellerFarmer.farmerSurname, sellerFarmer.phoneNumber, sellerFarmer.finacialCapital, sellerFarmer.fieldArea, sellerFarmer.farmAddress, sellerFarmer.farmType, sellerFarmer.registrationDate);
 
+            ViewModelOpened?.Invoke(new ExchangeViewModel(model, this, payerFarmer, sellerDTO));
         }
-        public void OpenExchange()
+        public void OpenReadFarmer(FarmerDTO farmer)
         {
-            ViewModelOpened?.Invoke(new ExchangeViewModel());
+            ViewModelOpened?.Invoke(new ReadFarmerViewModel(this, farmer));
         }
-        public void OpenReadFarmer()
+        public void OpenSetupFarmer(FarmerDTO farmer)
         {
-            ViewModelOpened?.Invoke(new ReadFarmerViewModel());
-        }
-        public void OpenSetupFarmer()
-        {
-            ViewModelOpened?.Invoke(new SetupFarmerViewModel());
+            ViewModelOpened?.Invoke(new SetupFarmerViewModel(model, this, farmer));
         }
         public void CloseView(ViewModel model)
         {

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Shared;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -10,20 +11,10 @@ namespace VM
     {
         event Action<ViewModel> ViewModelOpened;
         event Action<ViewModel> ViewModelClosed;
-        public void OpenAllFarmer()
-        {
-        }
-        public void OpenExchange()
-        {
-        }
-        public void OpenReadFarmer()
-        {
-        }
-        public void OpenSetupFarmer()
-        {
-        }
-        public void CloseView(ViewModel model)
-        {
-        }
+        public void OpenAllFarmer();
+        public void OpenExchange(FarmerDTO payerFarmer);
+        public void OpenReadFarmer(FarmerDTO farmer);
+        public void OpenSetupFarmer(FarmerDTO farmer);
+        public void CloseView(ViewModel model);
     }
 }

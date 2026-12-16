@@ -8,22 +8,22 @@
         Title="ExchangeWindow" Height="350" Width="600">
     <Grid>
         <Label Content="Обмен землей" HorizontalAlignment="Center" Margin="0,10,0,0" VerticalAlignment="Top" FontSize="15"/>
-        <Label Content="Цена за гектар:" HorizontalAlignment="Center" Margin="0,40,0,0" VerticalAlignment="Top"/>
+        <Label Content="{Binding FieldUnitCost}" HorizontalAlignment="Center" Margin="0,40,0,0" VerticalAlignment="Top"/>
         <GroupBox Header="Покупатель" Margin="10,71,313,131">
             <Grid Height="103">
-                <Label Content="Имеющийся капитал:" HorizontalAlignment="Left" Margin="10,9,0,0" VerticalAlignment="Top"/>
+                <Label Content="{Binding CapitalLeft}" HorizontalAlignment="Left" Margin="10,9,0,0" VerticalAlignment="Top"/>
                 <Label Content="Площадь земли для покупки:" HorizontalAlignment="Left" Margin="10,40,0,0" VerticalAlignment="Top"/>
                 <TextBox HorizontalAlignment="Center" Margin="0,66,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="245"/>
             </Grid>
         </GroupBox>
         <GroupBox Header="Продавец" Margin="313,71,10,131">
             <Grid Height="103">
-                <Label Content="Площадь имеющейся земли:" HorizontalAlignment="Left" Margin="10,9,0,0" VerticalAlignment="Top"/>
-                <Label Content="Итоговая сумма:" HorizontalAlignment="Left" Margin="10,52,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.55,-0.088"/>
+                <Label Content="{Binding FieldLeft}" HorizontalAlignment="Left" Margin="10,9,0,0" VerticalAlignment="Top"/>
+                <Label Content="{Binding TotalCost}" HorizontalAlignment="Left" Margin="10,52,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.55,-0.088"/>
             </Grid>
         </GroupBox>
-        <Button Content="Поменять местами" HorizontalAlignment="Center" Margin="0,208,0,0" VerticalAlignment="Top" Width="128"/>
-        <Button Content="Совершить обмен" HorizontalAlignment="Center" Margin="0,263,0,0" VerticalAlignment="Top" Width="196"/>
+        <Button Content="Поменять местами" HorizontalAlignment="Center" Margin="0,208,0,0" VerticalAlignment="Top" Width="128" Command="{Binding SwitchCommand}"/>
+        <Button Content="Совершить обмен" HorizontalAlignment="Center" Margin="0,263,0,0" VerticalAlignment="Top" Width="196" Command="{Binding ExchangeCommand}"/>
 
     </Grid>
 </local:View>

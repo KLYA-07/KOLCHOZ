@@ -6,16 +6,17 @@
         xmlns:local="clr-namespace:WPF_Presentation"
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
+
     <Grid>
         <Label Content="Фермеры" HorizontalAlignment="Center" Margin="0,10,0,0" VerticalAlignment="Top" FontSize="15"/>
-        <ListBox d:ItemsSource="{d:SampleData ItemCount=5}" Margin="15,45,15,200"/>
-        <Button Content="Добавить фермера" HorizontalAlignment="Left" Margin="15,239,0,0" VerticalAlignment="Top" Width="181"/>
-        <Button Content="Удалить фермера" HorizontalAlignment="Left" Margin="201,239,0,0" VerticalAlignment="Top" Width="181"/>
-        <Button Content="Прочитать фермера" HorizontalAlignment="Left" Margin="387,239,0,0" VerticalAlignment="Top" Width="181"/>
-        <Button Content="Изменить фермера" HorizontalAlignment="Left" Margin="573,239,0,0" VerticalAlignment="Top" Width="181"/>
-        <Button Content="Произвести обмен" HorizontalAlignment="Left" Margin="15,264,0,0" VerticalAlignment="Top" Width="181"/>
-        <Button Content="Показать группу" HorizontalAlignment="Left" Margin="201,264,0,0" VerticalAlignment="Top" Width="181"/>
-        <ComboBox HorizontalAlignment="Left" Margin="387,264,0,0" VerticalAlignment="Top" Width="181"/>
+        <ListBox ItemsSource="{Binding AllFarmersDTO, UpdateSourceTrigger=PropertyChanged}" SelectedItem="{Binding CurrentFarmerDTO, UpdateSourceTrigger=PropertyChanged}" Margin="15,45,15,200"/>
+        <Button Content="Добавить фермера" HorizontalAlignment="Left" Margin="15,239,0,0" VerticalAlignment="Top" Width="181" Command="{Binding AddNewFarmerCommand}"/>
+        <Button Content="Удалить фермера" HorizontalAlignment="Left" Margin="201,239,0,0" VerticalAlignment="Top" Width="181" Command="{Binding RemoveFarmerCommand}"/>
+        <Button Content="Прочитать фермера" HorizontalAlignment="Left" Margin="387,239,0,0" VerticalAlignment="Top" Width="181" Command="{Binding ReadFarmerCommand}"/>
+        <Button Content="Изменить фермера" HorizontalAlignment="Left" Margin="573,239,0,0" VerticalAlignment="Top" Width="181" Command="{Binding SetupFarmerCommand}"/>
+        <Button Content="Произвести обмен" HorizontalAlignment="Left" Margin="15,264,0,0" VerticalAlignment="Top" Width="181" Command="{Binding ExchangeCommand}"/>
+        <Button Content="Показать группу" HorizontalAlignment="Left" Margin="201,264,0,0" VerticalAlignment="Top" Width="181" Command="{Binding FarmTypeGroupCommand}"/>
+        <ComboBox HorizontalAlignment="Left" Margin="387,264,0,0" VerticalAlignment="Top" Width="181" ItemsSource="{Binding FarmTypes, UpdateSourceTrigger=PropertyChanged}" SelectedItem="{Binding CurrentFarmType, UpdateSourceTrigger=PropertyChanged}"/>
 
     </Grid>
 </local:View>

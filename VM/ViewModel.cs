@@ -8,7 +8,7 @@ namespace VM
     {
         public abstract VMType type { get;}
         public event PropertyChangedEventHandler PropertyChanged;
-        
+
         protected void OnPropertyChanged([CallerMemberName] string propertyName = null)
         {
             if (PropertyChanged != null)

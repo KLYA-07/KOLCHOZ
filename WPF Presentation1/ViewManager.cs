@@ -14,6 +14,7 @@ namespace WPF_Presentation
 
             VMManager.ViewModelOpened += VM_Opened;
             VMManager.ViewModelClosed += VM_Closed;
+            VMtoView = new Dictionary<ViewModel, View>();
             Views = new Dictionary<VMType, Func<View>>
             {
                 {VMType.AllFarmers, ()=>new AllFarmersWindow()},

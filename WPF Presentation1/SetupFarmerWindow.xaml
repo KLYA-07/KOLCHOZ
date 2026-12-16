@@ -14,16 +14,16 @@
         <Label Content="Финансовый капитал:" HorizontalAlignment="Left" Margin="10,133,0,0" VerticalAlignment="Top"/>
         <Label Content="Размер поля:" HorizontalAlignment="Left" Margin="10,159,0,0" VerticalAlignment="Top"/>
         <Label Content="Адрес фермы:" HorizontalAlignment="Left" Margin="10,185,0,0" VerticalAlignment="Top"/>
-        <Label Content="Тип фермы:" HorizontalAlignment="Left" Margin="10,211,0,0" VerticalAlignment="Top"/>
-        <Label Content="Дата регистрации:" HorizontalAlignment="Left" Margin="10,237,0,0" VerticalAlignment="Top"/>
-        <TextBox HorizontalAlignment="Left" Margin="265,59,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="159"/>
-        <TextBox HorizontalAlignment="Left" Margin="265,85,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="159"/>
-        <TextBox HorizontalAlignment="Left" Margin="265,111,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="159"/>
-        <TextBox HorizontalAlignment="Left" Margin="265,137,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="159"/>
-        <TextBox HorizontalAlignment="Left" Margin="265,163,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="159"/>
-        <TextBox HorizontalAlignment="Left" Margin="265,189,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="159"/>
-        <TextBox HorizontalAlignment="Left" Margin="265,215,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="159"/>
-        <DatePicker HorizontalAlignment="Left" Margin="265,238,0,0" VerticalAlignment="Top" Width="159" Height="25"/>
-        <Button Content="Сохранить" HorizontalAlignment="Center" Margin="0,321,0,0" VerticalAlignment="Top" Width="149"/>
+        <Label Content="Тип фермы:" HorizontalAlignment="Left" Margin="10,247,0,0" VerticalAlignment="Top"/>
+        <Label Content="Дата регистрации:" HorizontalAlignment="Left" Margin="10,273,0,0" VerticalAlignment="Top"/>
+        <TextBox HorizontalAlignment="Left" Margin="265,59,0,0" TextWrapping="Wrap" Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" VerticalAlignment="Top" Width="159"/>
+        <TextBox HorizontalAlignment="Left" Margin="265,85,0,0" TextWrapping="Wrap" Text="{Binding Surname, UpdateSourceTrigger=PropertyChanged}" VerticalAlignment="Top" Width="159"/>
+        <TextBox HorizontalAlignment="Left" Margin="265,111,0,0" TextWrapping="Wrap" Text="{Binding PhoneNumber, UpdateSourceTrigger=PropertyChanged}" VerticalAlignment="Top" Width="159"/>
+        <TextBox HorizontalAlignment="Left" Margin="265,137,0,0" TextWrapping="Wrap" Text="{Binding FinancialCapital, UpdateSourceTrigger=PropertyChanged}" VerticalAlignment="Top" Width="159"/>
+        <TextBox HorizontalAlignment="Left" Margin="265,163,0,0" TextWrapping="Wrap" Text="{Binding FieldArea, UpdateSourceTrigger=PropertyChanged}" VerticalAlignment="Top" Width="159"/>
+        <TextBox HorizontalAlignment="Left" Margin="265,0,0,0" TextWrapping="Wrap" Text="{Binding FarmAddress, UpdateSourceTrigger=PropertyChanged}" VerticalAlignment="Center" Width="159" Height="57"/>
+        <TextBox HorizontalAlignment="Left" Margin="265,251,0,0" TextWrapping="Wrap" Text="{Binding CurrentFarmType, UpdateSourceTrigger=PropertyChanged}" VerticalAlignment="Top" Width="159"/>
+        <DatePicker HorizontalAlignment="Left" Margin="265,274,0,0" VerticalAlignment="Top" Width="159" Height="25" SelectedDate="{Binding RegistrationDate}"/>
+        <Button Content="Сохранить" HorizontalAlignment="Center" Margin="0,321,0,0" VerticalAlignment="Top" Width="149" Command="{Binding SaveCommand}"/>
     </Grid>
 </local:View>
