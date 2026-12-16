@@ -27,6 +27,19 @@ namespace VM
         public string FarmType { get; set; }
         public string RegistrationDate { get; set; }
 
+        public FarmerDTO Farmer
+        {
+            get
+            {
+                return farmer;
+            }
+            set
+            {
+
+            }
+        }
+        private FarmerDTO farmer;
+
         public ReadFarmerViewModel(IViewModelManager VMManager, FarmerDTO farmer)
         {
             this.VMManager = VMManager;
