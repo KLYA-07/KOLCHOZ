@@ -1,21 +1,20 @@
 ﻿using BusinessLogic;
-using Microsoft.EntityFrameworkCore.Metadata;
 using Model;
 using Shared;
-using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace VM
 {
+    /// <summary>
+    /// ViewModel экрана настройки (редактирования) данных фермера.
+    /// Позволяет изменить поля фермера и сохранить изменения в модели.
+    /// </summary>
     public class SetupFarmerViewModel : ViewModel
     {
         private IModel<Farmer> model;
         private IViewModelManager VMManager;
         private FarmerDTO farmer;
+
         public override VMType type
         {
             get
@@ -24,6 +23,9 @@ namespace VM
             }
         }
 
+        /// <summary>
+        /// Имя фермера.
+        /// </summary>
         public string Name
         {
             get
@@ -32,7 +34,7 @@ namespace VM
             }
             set
             {
-                if(name != value && value != string.Empty)
+                if (name != value && value != string.Empty)
                 {
                     name = value;
                     OnPropertyChanged();
@@ -41,6 +43,9 @@ namespace VM
         }
         private string name;
 
+        /// <summary>
+        /// Фамилия фермера.
+        /// </summary>
         public string Surname
         {
             get
@@ -58,6 +63,9 @@ namespace VM
         }
         private string surname;
 
+        /// <summary>
+        /// Номер телефона фермера.
+        /// </summary>
         public string PhoneNumber
         {
             get
@@ -75,6 +83,9 @@ namespace VM
         }
         private string phoneNumber;
 
+        /// <summary>
+        /// Финансовый капитал фермера.
+        /// </summary>
         public decimal FinancialCapital
         {
             get
@@ -92,6 +103,9 @@ namespace VM
         }
         private decimal financialCapital;
 
+        /// <summary>
+        /// Площадь поля фермера.
+        /// </summary>
         public float FieldArea
         {
             get
@@ -109,6 +123,9 @@ namespace VM
         }
         private float fieldArea;
 
+        /// <summary>
+        /// Адрес фермы.
+        /// </summary>
         public string FarmAddress
         {
             get
@@ -126,7 +143,14 @@ namespace VM
         }
         private string farmAddress;
 
+        /// <summary>
+        /// Список доступных типов фермерства для выбора.
+        /// </summary>
         public ObservableCollection<string> FarmTypes;
+
+        /// <summary>
+        /// Выбранный тип фермерства.
+        /// </summary>
         public string CurrentFarmType
         {
             get
@@ -144,6 +168,9 @@ namespace VM
         }
         private string farmType;
 
+        /// <summary>
+        /// Дата регистрации фермера.
+        /// </summary>
         public DateTime RegistrationDate
         {
             get
@@ -161,9 +188,17 @@ namespace VM
         }
         private DateTime registrationDate;
 
+        /// <summary>
+        /// Команда сохранения изменений.
+        /// </summary>
         public RelayCommand SaveCommand { get; set; }
 
-
+        /// <summary>
+        /// Инициализирует ViewModel редактирования фермера.
+        /// </summary>
+        /// <param name="model">Модель для работы с фермерами.</param>
+        /// <param name="VMManager">Менеджер ViewModel для закрытия экрана.</param>
+        /// <param name="farmer">DTO фермера, данные которого редактируются.</param>
         public SetupFarmerViewModel(IModel<Farmer> model, IViewModelManager VMManager, FarmerDTO farmer)
         {
             this.model = model;
@@ -184,11 +219,14 @@ namespace VM
             SaveCommand = new RelayCommand(Save);
         }
 
+        /// <summary>
+        /// Сохраняет изменённые данные фермера в модель и закрывает экран.
+        /// </summary>
         public void Save()
         {
             model.ChangeFarmer(farmer.ID, name, surname, phoneNumber, financialCapital, fieldArea, farmAddress, farmType, DateOnly.FromDateTime(registrationDate));
 
-            VMManager.CloseView(this);
+            VMManager.CloseViewModel(this);
         }
     }
 }

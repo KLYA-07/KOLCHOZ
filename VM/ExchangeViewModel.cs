@@ -1,18 +1,18 @@
 ﻿using BusinessLogic;
-using Microsoft.EntityFrameworkCore.Metadata;
 using Model;
 using Shared;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace VM
 {
-    public class ExchangeViewModel: ViewModel
+    /// <summary>
+    /// ViewModel экрана обмена (покупки/продажи земли) между двумя фермерами.
+    /// </summary>
+    public class ExchangeViewModel : ViewModel
     {
-        private IModel<Farmer>  model;
+        private IModel<Farmer> model;
         private IViewModelManager VMManager;
         private FarmerDTO payerFarmer;
         private FarmerDTO sellerFarmer;
@@ -26,6 +26,9 @@ namespace VM
             }
         }
 
+        /// <summary>
+        /// Фермер-плательщик (покупатель).
+        /// </summary>
         public FarmerDTO PayerFarmer
         {
             get
@@ -34,7 +37,7 @@ namespace VM
             }
             set
             {
-                if(payerFarmer != null && payerFarmer != value)
+                if (payerFarmer != null && payerFarmer != value)
                 {
                     payerFarmer = value;
                     OnPropertyChanged();
@@ -42,6 +45,9 @@ namespace VM
             }
         }
 
+        /// <summary>
+        /// Фермер-продавец.
+        /// </summary>
         public FarmerDTO SellerFarmer
         {
             get
@@ -58,6 +64,9 @@ namespace VM
             }
         }
 
+        /// <summary>
+        /// Строка с информацией об оставшейся площади земли у продавца.
+        /// </summary>
         public string FieldLeft
         {
             get
@@ -66,6 +75,9 @@ namespace VM
             }
         }
 
+        /// <summary>
+        /// Количество гектаров, которое планируется купить.
+        /// </summary>
         public int AreaToBuy
         {
             get
@@ -74,7 +86,7 @@ namespace VM
             }
             set
             {
-                if(areaToBuy != value && value >= 0)
+                if (areaToBuy != value && value >= 0)
                 {
                     areaToBuy = value;
                     OnPropertyChanged();
@@ -83,6 +95,9 @@ namespace VM
         }
         private int areaToBuy;
 
+        /// <summary>
+        /// Строка с итоговой стоимостью покупки.
+        /// </summary>
         public string TotalCost
         {
             get
@@ -91,6 +106,9 @@ namespace VM
             }
         }
 
+        /// <summary>
+        /// Строка с ценой за гектар.
+        /// </summary>
         public string FieldUnitCost
         {
             get
@@ -99,9 +117,23 @@ namespace VM
             }
         }
 
+        /// <summary>
+        /// Команда смены ролей покупателя и продавца.
+        /// </summary>
         public RelayCommand SwitchCommand { get; set; }
+
+        /// <summary>
+        /// Команда выполнения обмена.
+        /// </summary>
         public RelayCommand ExchangeCommand { get; set; }
 
+        /// <summary>
+        /// Инициализирует ViewModel экрана обмена.
+        /// </summary>
+        /// <param name="model">Модель для работы с фермерами.</param>
+        /// <param name="VMManager">Менеджер ViewModel для закрытия экрана.</param>
+        /// <param name="payerFarmer">DTO фермера-плательщика.</param>
+        /// <param name="sellerFarmer">DTO фермера-продавца.</param>
         public ExchangeViewModel(IModel<Farmer> model, IViewModelManager VMManager, FarmerDTO payerFarmer, FarmerDTO sellerFarmer)
         {
             this.model = model;
@@ -113,6 +145,9 @@ namespace VM
             ExchangeCommand = new RelayCommand(Exchange);
         }
 
+        /// <summary>
+        /// Меняет местами фермера-плательщика и фермера-продавца.
+        /// </summary>
         public void Switch()
         {
             FarmerDTO payer = SellerFarmer;
@@ -120,11 +155,14 @@ namespace VM
             PayerFarmer = payer;
         }
 
+        /// <summary>
+        /// Выполняет обмен (покупку земли) и закрывает экран при успехе.
+        /// </summary>
         public void Exchange()
         {
-            if(model.ExchangeField(payerFarmer.ID, sellerFarmer.ID, AreaToBuy, fieldUnitCost) == 1)
+            if (model.ExchangeField(payerFarmer.ID, sellerFarmer.ID, AreaToBuy, fieldUnitCost) == 1)
             {
-                VMManager.CloseView(this);
+                VMManager.CloseViewModel(this);
             }
         }
     }

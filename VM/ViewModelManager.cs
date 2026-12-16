@@ -31,7 +31,7 @@ namespace VM
         {
             ViewModelOpened?.Invoke(new SetupFarmerViewModel(model, this, farmer));
         }
-        public void CloseView(ViewModel model)
+        public void CloseViewModel(ViewModel model)
         {
             ViewModelClosed?.Invoke(model);
         }

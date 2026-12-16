@@ -1,15 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Shared;
+﻿using Shared;
 
 namespace VM
 {
-    public class ReadFarmerViewModel: ViewModel
+    /// <summary>
+    /// ViewModel экрана просмотра данных фермера (только чтение).
+    /// </summary>
+    public class ReadFarmerViewModel : ViewModel
     {
         private IViewModelManager VMManager;
+
         public override VMType type
         {
             get
@@ -18,6 +17,9 @@ namespace VM
             }
         }
 
+        /// <summary>
+        /// Отображаемый фермер.
+        /// </summary>
         public FarmerDTO Farmer
         {
             get
@@ -26,7 +28,7 @@ namespace VM
             }
             set
             {
-                if(farmer != value && value != null)
+                if (farmer != value && value != null)
                 {
                     farmer = value;
                     OnPropertyChanged();
@@ -35,6 +37,11 @@ namespace VM
         }
         private FarmerDTO farmer;
 
+        /// <summary>
+        /// Инициализирует ViewModel просмотра фермера.
+        /// </summary>
+        /// <param name="VMManager">Менеджер ViewModel.</param>
+        /// <param name="farmer">DTO фермера для отображения.</param>
         public ReadFarmerViewModel(IViewModelManager VMManager, FarmerDTO farmer)
         {
             this.VMManager = VMManager;
